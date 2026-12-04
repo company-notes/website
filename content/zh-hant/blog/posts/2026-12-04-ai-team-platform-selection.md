@@ -1,8 +1,8 @@
 ---
-title: "企業導入 AI 團隊怎麼選？Grok Bot、Rakazo、OpenMausBot 的比較與我的結論"
+title: "企業導入 AI 團隊怎麼選？"
 date: 2026-12-04
 slug: ai-team-platform-selection
-description: "從使用門檻、開源自架、多人協作、本機執行與工作管理，比較三套 AI 團隊工具，提供個人及中小企業的選型建議。"
+description: "從自身與客戶的 AI 導入經驗出發，比較 Grok Bot、Rakazo、OpenMausBot 等工具的操作門檻、自主性與企業適用性。"
 categories: [Playbooks]
 tags: [AI-team, Grok-Bot, Rakazo, OpenMausBot, self-hosting]
 featured: true
@@ -12,13 +12,37 @@ featured_image_alt: "不同 AI 團隊與企業系統串接的插畫"
 status: review
 ---
 
-# 企業導入 AI 團隊怎麼選？Grok Bot、Rakazo、OpenMausBot 的比較與我的結論
+# 企業導入 AI 團隊怎麼選？
 
-我最近花了不少時間研究，究竟該用哪一套軟體來建立 AI 團隊。這裡所說的 AI 團隊，就是在同一個環境裡建立行政、業務、財務或工程等不同的 AI 助理，讓它們有自己的角色、工作指引、記憶與工具，能持續協助公司做事。
+在我自己導入 AI 企業的經驗，以及幫客戶導入 AI 助理的過程當中，我選過了好幾套不同的軟體與方案。對我自己來說，我的目標是建立一間盡量少人化、小而美的公司，主要由 AI 來執行工作，人類負責決策，並在需要的時候給予協助。
+
+在幫客戶的時候，一開始就沒有那麼複雜，比較像是先讓他感受到使用 AI 助理的方便性，提升公司的效率，加快整間公司執行工作的速度。
+
+但究竟該用哪一套軟體來建立 AI 團隊？這裡所說的 AI 團隊，就是在同一個環境裡建立行政、業務、財務或工程等不同的 AI 助理，讓它們有自己的角色、工作指引、記憶與工具，能持續協助公司做事。
+
+一般來說，這個風潮在我看來是從 Grok Bot 開始的。因為它給了你一個很像在用 LINE 跟這些 AI 助理們溝通工作的方式。你可以好像在呼叫真正的員工一樣，叫它們去做事。這跟平常使用 ChatGPT、以一段段對話為中心的方式，感覺很不一樣。
+
+這個方案大受歡迎，因為讓很多不是那麼理解 AI 的人可以很快上手，導入到自己的工作當中。
+
+但是呢，它也不是全然沒有缺點。它把很多理解 AI 和 LLM（Large Language Model，大型語言模型，也就是 AI 助理背後負責理解與生成內容的模型）所需要的細節都隱藏掉了。它刻意想讓你用得很簡單，但是簡單過了頭，你就不好操控。
+
+另一個缺點也很明顯，就是貴。正因為沒有辦法比較進階地操控它，在我的使用經驗裡，很容易就把用量燒光。模型處理文字會消耗 token（模型計算文字用量的基本單位），平台也有自己的使用額度限制。為了讓操作盡量簡單，很多設定甚至連畫面都沒有，只能一直跟助理講話，而每一次講話都可能再消耗用量。
+
+我比較了很多套不同的軟體跟方案，因為在 Grok Bot 紅了以後，有非常多的人去做類似的事情。主要研究的包括 [Grok Bot](https://x.ai/news/grok-bot-1-0)、[Rakazo](https://github.com/elie222/rakazo)、[OpenMausBot](https://github.com/milind-soni/OpenMausBot)、[Hermes Agent](https://github.com/NousResearch/hermes-agent)、[OpenClaw](https://github.com/openclaw/openclaw)、[Paperclip](https://github.com/paperclipai/paperclip)、[Nightly OpenBot](https://github.com/nightly-labs/openbot)、[LobeHub](https://lobehub.com/zh-TW)、[Sumus](https://sumus.ai/)、[AstrBot](https://github.com/AstrBotDevs/AstrBot)。我也初步看過 [Viktor](https://openbot.run/compare/viktor)、[Instinct](https://openbot.run/compare/instinct)、[Devin](https://openbot.run/compare/devin)、[Claude Cowork](https://openbot.run/compare/claude-cowork)、[Manus](https://openbot.run/compare/manus)、[ChatGPT Dots](https://openbot.run/compare)、[Meta Muse](https://openbot.run/compare/muse) 等方案，並研究過 Codex、Claude Code、Cursor、Antigravity、OpenCode、T3 Code 及 Fleet Gateway 等工作執行或開發工具。
+
+**只講結論的話，我認為 Rakazo 是最適合中小企業的。**
 
 如果你剛開始用 Grok Bot，或是正在考慮替公司導入 AI 助理，我把目前的選型結論整理在這裡。對一般使用者來說，先從使用方式和公司的需求出發，會比一開始研究模型或程式架構容易得多。
 
 <!-- more -->
+
+![從簡單到進階的選型光譜：Grok Bot、Rakazo、OpenMausBot](../../assets/posts/ai-team-platform-selection/spectrum-zh-hant.svg)
+
+這條光譜主要在說**使用介面的操作門檻與控制程度**。Rakazo 位於兩者之間，並不代表它的自架工作比桌面安裝更簡單；這是使用者操作與管理者維護兩件不同的事。
+
+![六角比較圖：上手難度、自主控制、團隊共享、本機執行彈性、工作對話控制與維護負擔](../../assets/posts/ai-team-platform-selection/radar-zh-hant.svg)
+
+六角圖是根據上面的產品定位做的定性示意，越往外圈表示越符合該面向。它不是效能、資安或穩定性的實測分數，也不適合把六項相加來決定誰最好。每家公司應該給自己的需求不同的權重。
 
 ## 一張表看懂三套工具
 
@@ -36,10 +60,6 @@ status: review
 | 我的選型建議 | 初次導入、希望立即使用 | 3～20 人中小企業的優先評估對象 | 個人進階使用、工程及本機工作 |
 
 這是我以中小企業導入為目的的選型判斷，參考實際使用經驗及公開文件（2026 年 12 月），各項能力仍應以採用版本及授權為準。
-
-![從簡單到進階的選型光譜：Grok Bot、Rakazo、OpenMausBot](../../assets/posts/ai-team-platform-selection/spectrum-zh-hant.svg)
-
-這條光譜主要在說**使用介面的操作門檻與控制程度**。Rakazo 位於兩者之間，並不代表它的自架工作比桌面安裝更簡單；這是使用者操作與管理者維護兩件不同的事。
 
 ## 為什麼會是這樣的定位？
 
@@ -65,19 +85,13 @@ Rakazo 的 [Apache 2.0 授權](https://github.com/elie222/rakazo/blob/main/LICEN
 
 ### OpenMausBot：留給需要更進階控制的人
 
-OpenMausBot 的出發點比較偏桌面與本機。它能管理 Codex、Claude Code 等 Agent CLI（由命令列啟動、真正執行 AI 工作的工具），讓這些工具在電腦上處理檔案、程式碼或其他任務，再把操作包裝成聊天介面。
+OpenMausBot 的出發點比較偏桌面與本機。它能管理 [Codex](https://developers.openai.com/codex/)、[Claude Code](https://code.claude.com/docs/en/overview) 等 Agent CLI（由命令列啟動、真正執行 AI 工作的工具），讓這些工具在電腦上處理檔案、程式碼或其他任務，再把操作包裝成聊天介面。
 
 同一位助理可以有多個 Thread（獨立的工作對話），使用者可以把不同專案分開管理，也能利用其[記憶與對話整理機制](https://github.com/milind-soni/OpenMausBot/blob/main/docs/memory.md)延續工作。
 
 這對經常處理程式碼、本機文件、長時間專案的進階使用者很有價值。核心程式採 Apache 2.0，但 [企業功能與商標有另外的授權範圍](https://github.com/milind-soni/OpenMausBot/blob/main/LICENSING.md)。若要替企業部署或重新品牌化，應先確認所需功能的適用授權。
 
 我會把 OpenMausBot 放在個人進階工作及技術執行的選項中；整間公司的日常使用介面，則優先考慮更容易管理多人共享空間的方案。
-
-## 從六個面向比較
-
-![六角比較圖：上手難度、自主控制、團隊共享、本機執行彈性、工作對話控制與維護負擔](../../assets/posts/ai-team-platform-selection/radar-zh-hant.svg)
-
-六角圖是根據上面的產品定位做的定性示意，越往外圈表示越符合該面向。它不是效能、資安或穩定性的實測分數，也不適合把六項相加來決定誰最好。每家公司應該給自己的需求不同的權重。
 
 ## 我會怎麼替一間中小企業導入？
 
@@ -89,17 +103,39 @@ OpenMausBot 的出發點比較偏桌面與本機。它能管理 Codex、Claude C
 
 **第三層：公司自己的工作流程。** MCP（Model Context Protocol）是一種讓 AI 連接外部工具的標準，例如讓財務助理查詢公司 ERP（企業資源規劃系統）中的訂單。Skills 是可重複使用的工作指引，例如每週整理報表的步驟。這些企業整合應獨立維護，將來更換 AI 團隊平台時，才能繼續使用。
 
-### 一個值得處理的進階問題：工作對話分離
+### 工作對話分離
 
-AI 助理可以長期跟同一個人聊天，但當不同工作都混在一條對話裡，Context（模型當下能參考的資訊）就可能互相干擾。即使有自動摘要與記憶，也可能忘記舊細節或弄混工作條件。
+AI 助理可以長期跟同一個人聊天，但當不同工作都混在一條對話裡，[Context（模型當下能參考的資訊）](https://platform.openai.com/docs/guides/conversation-state) 就可能互相干擾。即使有自動摘要與記憶，也可能忘記舊細節或弄混工作條件。
 
-我的理想是：員工只需要跟同一個助理自然對話，底層由助理判斷要建立新的工作 Session（獨立工作脈絡），還是繼續原本的工作。這樣網站維護、財務報表等任務各自保留完整的工作記錄。
+我的理想是：員工只需要跟同一個助理自然對話，底層由助理判斷要建立新的工作 [Session（獨立工作脈絡）](https://platform.openai.com/docs/guides/conversation-state)，還是繼續原本的工作。這樣網站維護、財務報表等任務各自保留完整的工作記錄。
 
-OpenMausBot 的多 Thread 給進階使用者較多手動控制；Rakazo 可以另外整合獨立的工作執行工具，例如 T3 Code（管理 AI 程式工具及工作對話）和 Fleet Gateway（讓其他助理透過介面派工、查詢或延續工作）。這是可以逐步驗證的進階架構，不是 Rakazo 已經具備完整自動分流的承諾。我會先從單純的工作流程開始，等確有需要再加上這一層。
+OpenMausBot 的[多 Thread（獨立工作對話）](https://github.com/milind-soni/OpenMausBot/blob/main/docs/memory.md) 給進階使用者較多手動控制；Rakazo 可以另外整合獨立的工作執行工具，例如 [T3 Code](https://github.com/pingdotgg/t3code)（管理 AI 程式工具及工作對話）和 [T3 Fleet Gateway](https://github.com/boundsj/t3-fleet-gateway)（讓其他助理透過介面派工、查詢或延續工作），把工作交給 [Codex](https://developers.openai.com/codex/) 或 [Claude Code](https://code.claude.com/docs/en/overview) 等實際執行工具。透過[工作分流（Session Routing）](https://github.com/boundsj/t3-fleet-gateway/blob/main/docs/design.md#tools) 的設計，助理可以找回正確的工作並延續它。這套進階整合可以逐步驗證，目前仍有待解決的自動分流及主對話管理問題。
+
+實際上，這些問題來自 LLM 本身的限制，不管使用哪一套 AI 助理都需要面對。我們在實踐上有一些方法，可以讓它盡量融入公司的工作流程，這部分我會再另外開系列來細談。
+
+如果只是單純使用這些 AI 助理，光是前面介紹的方式就已經可以帶來很大的效率提升。但要讓它們成為一個真正的 AI 團隊，還有一些路要走。
 
 ## 其他工具呢？
 
-市場上還有許多值得注意的產品。例如 [LobeHub](https://lobehub.com/zh-TW) 提供整合式 AI 協作及外部執行工具；[Sumus](https://sumus.ai/) 是雲端 AI 團隊的候選；[AstrBot](https://github.com/AstrBotDevs/AstrBot) 則適合研究如何把 AI 助理帶進 LINE 等既有通訊入口。它們各有定位，企業共享能力、授權、整合方式與實際維護負擔仍需按版本驗證。
+市場上還有許多值得注意的產品。我把這次主要評估與初步篩選過的 AI 助理或團隊平台放在同一張六角圖總覽裡。每張小圖用相同的六個面向，方便直接比較。
+
+![所有選型候選工具的六角圖總覽](../../assets/posts/ai-team-platform-selection/radar-all.svg)
+
+圖上的 1～6 依序代表：①容易上手、②自主控制、③團隊共享、④本機執行彈性、⑤工作對話控制、⑥省維護。越往外圈越符合該項需求；有足夠資料的面向才標示，空白表示未充分評估。這是選型時的定性判斷，不是實測跑分。T3 Code、Codex 等執行工具屬於另一層的基礎設施，前一節已介紹，這裡集中比較使用者直接接觸的平台。
+
+### 為什麼我沒有優先選其他方案？
+
+| 工具 | 我的取捨 |
+| --- | --- |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | 功能很有彈性，但我實際使用桌面版時，介面與錯誤排除門檻太高；一般員工遇到問題不容易自己處理。 |
+| [OpenClaw](https://github.com/openclaw/openclaw) | 生態與擴充能力很強，但設定、權限和維護比較複雜，我會把它留給有技術人員的進階環境。 |
+| [Paperclip](https://github.com/paperclipai/paperclip) | 很適合管理 AI 組織、任務與預算，但更像專案管理工具；我希望一般員工可以直接找助理聊天做事。 |
+| [Nightly OpenBot](https://github.com/nightly-labs/openbot) | 可本機使用及自架，但[商業授權](https://openbot.run/commercial-license)仍有按使用者席次的條件；企業長期採用時，要考慮授權成本與對原廠的依賴。 |
+| [LobeHub](https://lobehub.com/zh-TW) | 功能完整，也能自架；但部分[企業管理功能](https://lobehub.com/enterprise)屬付費版本，修改後商業散布也有[額外授權條件](https://github.com/lobehub/lobehub/blob/canary/LICENSE)。長期客製的自由度比 Rakazo 少。 |
+| [Sumus](https://sumus.ai/) | 群聊與多人協作很吸引人，但仍是原廠雲端服務。[Credits 用量計費](https://sumus.ai/pricing)需要估算，目前本機 Agent 不扣 Credits 的規則也可能隨[服務條款](https://sumus.ai/terms-of-service)改變。自架、客製工具及資料掌控仍有待確認。 |
+| [AstrBot](https://github.com/AstrBotDevs/AstrBot) | 可以把 AI 助理接入 LINE 等熟悉的通訊軟體，很適合當企業的溝通入口；完整的公司共享工作空間仍是我選 Rakazo 的主要考量。 |
+
+另外，初步篩選時，Viktor 偏 Slack／Teams 企業協作，Instinct 偏個人助理；Devin 偏軟體開發，Claude Cowork 主要使用 Claude 生態，Manus 偏交付單次任務成果，ChatGPT Dots 與 Meta Muse 則值得持續觀察。對我而言，這些方案在自架、自主整合或完整 AI 團隊定位上，各有一些不符合目前目標的地方。它們的初步定位可參考[產品比較目錄](https://openbot.run/compare)。
 
 我目前把它們留作備選或補充元件，先專注在已經收斂的主要方案。
 
