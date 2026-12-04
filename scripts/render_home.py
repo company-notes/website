@@ -77,15 +77,18 @@ def render_homepages():
     env=Environment(loader=FileSystemLoader(str(ROOT/'templates')),autoescape=select_autoescape(default=True))
     template=env.get_template('home.html.j2')
     copy=json.loads((ROOT/'templates/homepages.json').read_text(encoding='utf-8'))
+    guide_slugs=json.loads((ROOT/'templates/home_guides.json').read_text(encoding='utf-8'))
+    if not isinstance(guide_slugs,list) or len(guide_slugs)!=3 or len(set(guide_slugs))!=3:
+        raise ValueError('home_guides.json must contain three distinct article slugs')
     for locale in LOCALES:
         posts=read_posts(locale);feat=featured_posts(posts);lead=feat[0] if feat else (posts[0] if posts else None)
         rail=[p for p in feat if lead and p['slug']!=lead['slug']][:2]
         if len(rail)<2:rail += [p for p in posts if (not lead or p['slug']!=lead['slug']) and p not in rail][:2-len(rail)]
-        playbooks=[p for p in feat if p['category']=='Playbooks']
-        playbooks += [p for p in posts if p['category']=='Playbooks' and p not in playbooks]
-        toolkit=[p for p in feat if p['category']=='Toolkit']
-        toolkit += [p for p in posts if p['category']=='Toolkit' and p not in toolkit]
-        guides=playbooks[:2]+toolkit[:1]
+        by_slug={p['slug']:p for p in posts}
+        missing=[slug for slug in guide_slugs if slug not in by_slug]
+        if missing:
+            raise ValueError(f'{locale}: home guide articles missing or private: {missing}')
+        guides=[by_slug[slug] for slug in guide_slugs]
         carousel=[dict(kind=p['category_label'],title=p['title'],excerpt=p['excerpt'],href=p['href'],review=p['review']) for p in feat[:5]]
         params={**copy[locale],'review_label':MESSAGES[locale]['review'],'no_articles':MESSAGES[locale]['empty']}
         content=template.render(**params,featured=lead,rail=rail,guides=guides,posts=posts[:6],carousel_items=carousel)

@@ -40,6 +40,31 @@ class EditorialTests(unittest.TestCase):
                 if post['category'] == category:
                     self.assertIn(f"../blog/{post['slug']}/", category_page)
 
+    def test_home_guides_follow_shared_editorial_order(self):
+        import json,re
+        expected=json.loads((self.root/'templates/home_guides.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(expected),3)
+        render_home.render_homepages()
+        for locale in render_home.LOCALES:
+            with self.subTest(locale=locale):
+                page=(self.root/'content'/locale/'index.md').read_text(encoding='utf-8')
+                section=page.split('id="guides"',1)[1].split('</section>',1)[0]
+                links=re.findall(r'<h3><a href="blog/([^/]+)/">',section)
+                self.assertEqual(links,expected)
+                for slug in expected:
+                    self.assertIn(slug,[p['slug'] for p in render_home.read_posts(locale)])
+
+    def test_platform_selection_is_published_and_chinese_punctuation_is_consistent(self):
+        import re
+        for locale in render_home.LOCALES:
+            with self.subTest(locale=locale):
+                post=self.root/'content'/locale/'blog/posts/2026-12-04-ai-team-platform-selection.md'
+                self.assertEqual(check_content.meta(post)['status'],'published')
+                if locale!='en':
+                    body=post.read_text(encoding='utf-8').split('---\n',2)[2]
+                    self.assertNotRegex(body,r'[、。，；：！？](?:\*\*|</strong>)?[ \t]+(?=[^\s|])')
+                    self.assertEqual(len(re.findall(r'<strong>第[一二三][層层]：',body)),3)
+
     def test_toolkit_includes_import_bot_and_github_in_all_languages(self):
         render_home.render_homepages()
         resources = __import__('json').loads(

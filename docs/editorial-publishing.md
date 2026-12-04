@@ -30,6 +30,7 @@
 - 不應出現在公開網站的內容才用 `draft: true`。
 - 適當位置放 `<!-- more -->` 決定 Blog 摘要，勿打亂文章敘述。
 - 新文章優先在既有 `shared/assets/covers/` 找適用封面，不為了填滿版面虛構內容或事例。必要時另加真實主題封面。
+- 首頁「從這三件事開始」的導讀文章與順序統一在 `templates/home_guides.json` 設定三個公開文章 slug；標題、摘要、封面與語系從各篇文章的 metadata 自動取得。首頁精選順位仍由 `featured_order` 控制，兩個區塊各自獨立。
 - 不要手動修改 `content/<locale>/index.md`、`playbooks/index.md` 或 `toolkit/index.md`；`scripts/render_home.py` 會依 frontmatter 自動產生。不要手動修改文章 slug 造成已公開網址失效。
 
 ## 4. 正式發佈步驟

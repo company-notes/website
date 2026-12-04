@@ -9,7 +9,7 @@ featured: true
 featured_order: 1
 featured_image: assets/covers/organization.svg
 featured_image_alt: "Illustration of connected AI teams and business systems"
-status: review
+status: published
 ---
 
 # Choosing an AI Team for Your Business

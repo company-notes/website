@@ -9,7 +9,7 @@ featured: true
 featured_order: 1
 featured_image: assets/covers/organization.svg
 featured_image_alt: "不同 AI 团队与企业系统连接的插画"
-status: review
+status: published
 ---
 
 # 企业导入 AI 团队怎么选？
@@ -99,11 +99,11 @@ OpenMausBot 的出发点更偏向桌面和本地。它能管理 [Codex](https://
 
 我会把日常使用和进阶执行分开，让大部分员工保持简单的工作方式。
 
-**第一层：人和 AI 员工的工作入口。** 以 Rakazo 作为自建方案的优先候选。员工登录后，直接跟自己的助手或者公司共享助手聊天。AI 员工的角色、工作指引和常用工具由公司配置。
+<strong>第一层：人和 AI 员工的工作入口。</strong>以 Rakazo 作为自建方案的优先候选。员工登录后，直接跟自己的助手或者公司共享助手聊天。AI 员工的角色、工作指引和常用工具由公司配置。
 
-**第二层：模型与执行环境。** 普通员工以统一的模型配置为主。我倾向于把 ChatGPT Business（原 Team）与 Codex 作为标准模型和进阶执行工具的评估方向，特殊需求再加入 Claude 或 OpenCode Go 等选配。实际连接方式根据 [Rakazo 模型文档](https://github.com/elie222/rakazo/blob/main/docs/self-host-models.md) 和供应商授权配置；ChatGPT 订阅与 [API 计费](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform) 是独立的体系，已有订阅不能直接当成全公司共享的 API 额度。
+<strong>第二层：模型与执行环境。</strong>普通员工以统一的模型配置为主。我倾向于把 ChatGPT Business（原 Team）与 Codex 作为标准模型和进阶执行工具的评估方向，特殊需求再加入 Claude 或 OpenCode Go 等选配。实际连接方式根据 [Rakazo 模型文档](https://github.com/elie222/rakazo/blob/main/docs/self-host-models.md) 和供应商授权配置；ChatGPT 订阅与 [API 计费](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform) 是独立的体系，已有订阅不能直接当成全公司共享的 API 额度。
 
-**第三层：公司自己的工作流程。** MCP（Model Context Protocol）是一种让 AI 连接外部工具的标准，例如让财务助手查询公司 ERP（企业资源计划系统）里的订单。Skills 是可重复使用的工作指引，例如每周整理报表的步骤。企业集成应独立维护，未来更换 AI 团队平台时也能继续使用。
+<strong>第三层：公司自己的工作流程。</strong>MCP（Model Context Protocol）是一种让 AI 连接外部工具的标准，例如让财务助手查询公司 ERP（企业资源计划系统）里的订单。Skills 是可重复使用的工作指引，例如每周整理报表的步骤。企业集成应独立维护，未来更换 AI 团队平台时也能继续使用。
 
 ### 工作对话分离
 
