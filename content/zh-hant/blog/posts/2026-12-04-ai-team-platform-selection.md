@@ -6,7 +6,7 @@ description: "從自身與客戶的 AI 導入經驗出發，比較 Grok Bot、Ra
 categories: [Playbooks]
 tags: [AI-team, Grok-Bot, Rakazo, OpenMausBot, self-hosting]
 featured: true
-featured_order: 4
+featured_order: 1
 featured_image: assets/covers/organization.svg
 featured_image_alt: "不同 AI 團隊與企業系統串接的插畫"
 status: review

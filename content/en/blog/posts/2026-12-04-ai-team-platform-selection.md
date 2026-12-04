@@ -6,7 +6,7 @@ description: "A comparison of Grok Bot, Rakazo, OpenMausBot and other platforms 
 categories: [Playbooks]
 tags: [AI-team, Grok-Bot, Rakazo, OpenMausBot, self-hosting]
 featured: true
-featured_order: 4
+featured_order: 1
 featured_image: assets/covers/organization.svg
 featured_image_alt: "Illustration of connected AI teams and business systems"
 status: review
