@@ -475,3 +475,24 @@ a:active,button:active { opacity:.83; }
   line-height: 1.45;
   text-align: center;
 }
+
+/* Interactive article radar charts; scoped to avoid changing the rest of the site. */
+.md-typeset .cn-radar { box-sizing:border-box; width:100%; max-width:760px; margin:1.25rem auto; padding:.8rem; border:1px solid var(--color-rule); border-radius:12px; background:var(--color-paper-2); }
+.cn-radar-controls,.cn-radar-legend { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.36rem; margin:.35rem 0; }
+.md-typeset .cn-radar button { display:inline-flex; align-items:center; gap:.35rem; padding:.38rem .6rem; min-height:36px; border:1px solid var(--color-rule); border-radius:7px; font:600 .75rem/1.3 var(--font-body); color:var(--color-ink); background:var(--color-paper); cursor:pointer; }
+.md-typeset .cn-radar button:hover { border-color:var(--color-accent); }
+.md-typeset .cn-radar button:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
+.md-typeset .cn-radar-toggle[aria-pressed="true"] { border-color:var(--color-ink-2); background:var(--color-paper); box-shadow:inset 0 -2px 0 var(--color-accent); }
+.md-typeset .cn-radar-toggle[aria-pressed="false"] { color:var(--color-muted); }
+.cn-radar-toggle[aria-pressed="false"] .cn-radar-swatch { opacity:.35; }
+.cn-radar-swatch { width:.68rem; height:.68rem; border-radius:50%; flex:none; }
+.cn-radar-partial { color:var(--color-muted); }
+.cn-radar-plot { display:block; width:100%; max-width:680px; height:auto; margin:.3rem auto; overflow:visible; }
+.cn-radar-grid { stroke:var(--color-rule); stroke-width:1.2; fill:none; }
+.cn-radar-label { fill:var(--color-ink); font:600 17px var(--font-body); }
+.md-typeset .cn-radar-hint,.md-typeset .cn-radar-empty { text-align:center; font-size:.75rem; color:var(--color-ink-2); margin:.25rem 0; }
+.md-typeset .cn-radar-details { margin:.6rem 0 0; font-size:.75rem; }
+.cn-radar-table-scroll { overflow-x:auto; }
+.md-typeset .cn-radar-table { margin:0; white-space:nowrap; }
+.md-typeset .cn-radar [hidden] { display:none!important; }
+@media(max-width:600px) { .md-typeset .cn-radar { padding:.4rem; } .md-typeset .cn-radar button { min-height:40px; font-size:.72rem; } }

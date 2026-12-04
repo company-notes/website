@@ -32,6 +32,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Test locale routing on pages and article deep links
         run: node tests/test_locale_redirect.cjs
+      - name: Test interactive radar comparisons
+        run: node tests/test_radar.cjs
       - name: Build site (3 languages)
         run: python scripts/build_site.py
       - name: Verify generated pages

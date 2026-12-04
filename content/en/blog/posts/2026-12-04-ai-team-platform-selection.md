@@ -28,7 +28,7 @@ But it isn't without drawbacks. It hides many of the details needed to understan
 
 Another obvious drawback is cost. In my own use, the lack of advanced controls makes it very easy to burn through my allowance. Models consume tokens (basic units of text processing), and platforms have their own usage limits. In an effort to simplify things, some settings don't even have a dedicated screen. You have to keep talking to the assistant, and each exchange can consume more of your allowance.
 
-I've compared many different products and approaches, because after Grok Bot became popular, lots of people started building similar things. My main candidates included [Grok Bot](https://x.ai/news/grok-bot-1-0), [Rakazo](https://github.com/elie222/rakazo), [OpenMausBot](https://github.com/milind-soni/OpenMausBot), [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenClaw](https://github.com/openclaw/openclaw), [Paperclip](https://github.com/paperclipai/paperclip), [Nightly OpenBot](https://github.com/nightly-labs/openbot), [LobeHub](https://lobehub.com/zh-TW), [Sumus](https://sumus.ai/), [AstrBot](https://github.com/AstrBotDevs/AstrBot). I also screened [Viktor](https://openbot.run/compare/viktor), [Instinct](https://openbot.run/compare/instinct), [Devin](https://openbot.run/compare/devin), [Claude Cowork](https://openbot.run/compare/claude-cowork), [Manus](https://openbot.run/compare/manus), [ChatGPT Dots](https://openbot.run/compare), [Meta Muse](https://openbot.run/compare/muse), and explored execution or development tools including Codex, Claude Code, Cursor, Antigravity, OpenCode, T3 Code, and Fleet Gateway.
+I've compared many different products and approaches, because after Grok Bot became popular, lots of people started building similar things. My main candidates included [Grok Bot](https://x.ai/news/grok-bot-1-0), [Rakazo](https://github.com/elie222/rakazo), [OpenMausBot](https://github.com/milind-soni/OpenMausBot), [Hermes Agent](https://github.com/NousResearch/hermes-agent), [OpenClaw](https://github.com/openclaw/openclaw), [Paperclip](https://github.com/paperclipai/paperclip), [Nightly OpenBot](https://github.com/nightly-labs/openbot), [LobeHub](https://lobehub.com/zh-TW), [Sumus](https://sumus.ai/), [AstrBot](https://github.com/AstrBotDevs/AstrBot). When it comes to designs closest to Grok Bot, I think Grok Bot, Rakazo, and OpenMausBot are the three platforms most worth comparing side by side. So this article focuses on those three.
 
 **To give you my conclusion upfront, I think Rakazo is the best fit for small and medium-sized businesses.**
 
@@ -40,9 +40,11 @@ If you're just getting started with Grok Bot or considering AI assistants for yo
 
 The spectrum describes **the learning curve and degree of control in the user interface**. Rakazo's position in the middle doesn't mean that self-hosting it is easier than installing a desktop app. User experience and administrator workload are different things.
 
-![Six-axis comparison of ease of use, platform control, team sharing, local execution, thread control and maintenance](../../assets/posts/ai-team-platform-selection/radar-en.svg)
+<div class="cn-radar" data-cn-radar="main" data-cn-locale="en">
+  <noscript><img src="../../assets/posts/ai-team-platform-selection/radar-en.svg" alt="Six-axis comparison of ease of use, platform control, team sharing, local execution, thread control and maintenance"></noscript>
+</div>
 
-The radar chart is a qualitative illustration of the product positioning above. Further out means stronger fit for that criterion. These aren't measured performance, security, or reliability scores, and adding them up wouldn't tell you which platform is best. Companies should weight their own needs differently.
+Select a tool's name to toggle its comparison. Further out means a stronger fit for that criterion. This is a qualitative selection illustration, not a measured performance, security, or reliability score.
 
 ## The three platforms at a glance
 
@@ -117,11 +119,13 @@ If you simply want to use AI assistants, the approaches covered so far can alrea
 
 ## What about other tools?
 
-There are plenty of other interesting products. I've put the AI assistant and team platforms I evaluated or initially screened into one radar-chart overview. Each small chart uses the same six criteria so they can be compared directly.
+There are plenty of other interesting products. This radar chart brings together the ten AI assistant platforms in this comparison, so you can choose the ones you want to see.
 
-![Radar-chart overview of all candidate platforms](../../assets/posts/ai-team-platform-selection/radar-all.svg)
+<div class="cn-radar" data-cn-radar="all" data-cn-locale="en">
+  <noscript>If JavaScript is disabled, refer to the comparison table and tool descriptions below.</noscript>
+</div>
 
-Axes 1–6 mean: (1) ease of use, (2) platform control, (3) team sharing, (4) local execution flexibility, (5) work conversation control, and (6) low maintenance. Further out means a stronger fit for that criterion. Only sufficiently understood dimensions are marked; gaps mean insufficient assessment. These are qualitative selection judgments, not benchmark scores. Execution tools such as T3 Code and Codex belong to a separate infrastructure layer described in the previous section; here I compare user-facing platforms.
+Select a tool's name to show or hide its assessment. The three main candidates are selected by default, and you can also show all of them. Further out means a stronger fit for that criterion. This is a qualitative selection assessment; tools with insufficient evidence for some dimensions are shown with dashed lines or dots rather than unsupported scores.
 
 ### Why aren't the other options my first choice?
 
@@ -135,14 +139,20 @@ Axes 1–6 mean: (1) ease of use, (2) platform control, (3) team sharing, (4) lo
 | [Sumus](https://sumus.ai/) | Attractive group chat and team collaboration, but still vendor-hosted. Its [credit-based billing](https://sumus.ai/pricing) needs estimating, and the current exemption for local agents may change under its [terms](https://sumus.ai/terms-of-service). Self-hosting, custom tools and data control still need confirmation. |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) | A good way to bring AI assistants into familiar messaging apps such as LINE. For a complete company workspace, shared spaces remain the main reason I'd choose Rakazo. |
 
-In the initial screening, Viktor was more focused on Slack/Teams collaboration, Instinct on personal assistance, Devin on software development, Claude Cowork on the Claude ecosystem, and Manus on delivering individual task outcomes. ChatGPT Dots and Meta Muse are worth watching. Each of these has aspects of self-hosting, independent integration, or overall AI team positioning that do not yet match my goals. See the [product comparison directory](https://openbot.run/compare) for their initial positioning.
-
 For now I'm keeping them as alternatives or complementary components while concentrating on the primary options I've narrowed down.
 
 ## My conclusion
 
-For someone new to AI teams, I'd start with Grok Bot and build habits around real everyday work. For a small business that wants self-hosting, control over data, and shared assistants for multiple employees, Rakazo would be my first candidate. For people already comfortable with AI tools who work frequently with local files or engineering projects, OpenMausBot is well worth trying.
+Overall, if you're just getting started, convenience comes first, and you're willing to pay a little more to avoid the hassle, Grok Bot is still the natural choice. It's simple, easy to use, and intuitive.
+
+But if you're an advanced user who's very familiar with LLMs and AI, and perhaps has used coding agents such as Codex or Claude Code through a CLI (command-line interface), OpenMausBot may be a better fit. In my experience, though, it isn't particularly suitable for ordinary business use (and if you haven't paid, those annoying promotional messages keep appearing).
+
+For small and medium-sized businesses that want self-hosting, control over their data, and AI assistants shared by multiple employees, I'd prioritize Rakazo.
 
 To me, the value of introducing AI into a business is in organizing the actual workflows, configuring access to assistants, data, and tools, and making it comfortable for employees to use. Those capabilities can accumulate as the company grows, while the AI team platform can evolve with its needs.
 
-**Keep the architecture open to choices, and make the employee experience as simple as possible.** That's where my selection has landed for now.
+**Keep the architecture open to choices, and make the employee experience as simple as possible. Rakazo sits at a good balance point.**
+
+Many small-business owners like Grok Bot because it's as easy as using LINE, while many advanced AI users like OpenMausBot because it gives them more control and lets them use the models they prefer. Rakazo is more like a combination of the two platforms' strengths.
+
+In the next series, we'll discuss how to introduce Rakazo and integrate it into your workflows.

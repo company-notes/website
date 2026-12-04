@@ -28,7 +28,7 @@ status: review
 
 另一个缺点也很明显，就是贵。正因为没办法更深入地控制它，在我的使用经验里，很容易就把用量烧光。模型处理文字会消耗 token（模型计算文本用量的基本单位），平台也有自己的使用额度限制。为了尽量简化操作，很多设置甚至连界面都没有，只能不断跟助手说话，而每次交流都可能继续消耗用量。
 
-我比较了很多不同的软件和方案，因为 Grok Bot 火了以后，有很多人在做类似的事情。主要研究的包括 [Grok Bot](https://x.ai/news/grok-bot-1-0)、[Rakazo](https://github.com/elie222/rakazo)、[OpenMausBot](https://github.com/milind-soni/OpenMausBot)、[Hermes Agent](https://github.com/NousResearch/hermes-agent)、[OpenClaw](https://github.com/openclaw/openclaw)、[Paperclip](https://github.com/paperclipai/paperclip)、[Nightly OpenBot](https://github.com/nightly-labs/openbot)、[LobeHub](https://lobehub.com/zh-TW)、[Sumus](https://sumus.ai/)、[AstrBot](https://github.com/AstrBotDevs/AstrBot)。我还初步看过 [Viktor](https://openbot.run/compare/viktor)、[Instinct](https://openbot.run/compare/instinct)、[Devin](https://openbot.run/compare/devin)、[Claude Cowork](https://openbot.run/compare/claude-cowork)、[Manus](https://openbot.run/compare/manus)、[ChatGPT Dots](https://openbot.run/compare)、[Meta Muse](https://openbot.run/compare/muse) 等方案，也研究过 Codex、Claude Code、Cursor、Antigravity、OpenCode、T3 Code 及 Fleet Gateway 等工作执行或开发工具。
+我比较了很多不同的软件和方案，因为 Grok Bot 火了以后，有很多人在做类似的事情。主要研究的包括 [Grok Bot](https://x.ai/news/grok-bot-1-0)、[Rakazo](https://github.com/elie222/rakazo)、[OpenMausBot](https://github.com/milind-soni/OpenMausBot)、[Hermes Agent](https://github.com/NousResearch/hermes-agent)、[OpenClaw](https://github.com/openclaw/openclaw)、[Paperclip](https://github.com/paperclipai/paperclip)、[Nightly OpenBot](https://github.com/nightly-labs/openbot)、[LobeHub](https://lobehub.com/zh-TW)、[Sumus](https://sumus.ai/)、[AstrBot](https://github.com/AstrBotDevs/AstrBot)。如果以最接近 Grok Bot 的设计来看，我认为最值得放在一起比较的就是 Grok Bot、Rakazo、OpenMausBot 这三款，所以这篇文章会以这三款为主。
 
 **只讲结论的话，我认为 Rakazo 最适合中小企业。**
 
@@ -40,9 +40,11 @@ status: review
 
 这条光谱主要说明**用户界面的操作门槛和控制程度**。Rakazo 位于两者之间，并不代表自建 Rakazo 比安装桌面应用更简单；用户操作和管理员维护是两回事。
 
-![六维雷达图：上手难度、自主控制、团队共享、本地执行灵活性、工作对话控制与维护负担](../../assets/posts/ai-team-platform-selection/radar-zh-hans.svg)
+<div class="cn-radar" data-cn-radar="main" data-cn-locale="zh-hans">
+  <noscript><img src="../../assets/posts/ai-team-platform-selection/radar-zh-hans.svg" alt="六维雷达图：上手难度、自主控制、团队共享、本地执行灵活性、工作对话控制与维护负担"></noscript>
+</div>
 
-雷达图是根据上面的产品定位做的定性示意，越靠外圈代表越符合该维度。它并非性能、安全或稳定性的实测分数，也不适合把六项相加来决定谁最好。每家公司应该根据自己的需求设置不同权重。
+点击工具名称可以开关比较。越靠外圈表示越符合该维度；这是定性选型示意，并非性能、安全或稳定性的实测分数。
 
 ## 一张表看懂三款工具
 
@@ -117,11 +119,13 @@ OpenMausBot 的[多 Thread（独立工作对话）](https://github.com/milind-so
 
 ## 其他工具呢？
 
-市场上还有很多值得关注的产品。我把这次重点评估和初步筛选过的 AI 助手或团队平台放在同一张六维雷达图总览里，每张小图都使用相同的六个维度，便于直接比较。
+市场上还有很多值得关注的产品。下面这张六维雷达图把这次比较的十款 AI 助手平台放在一起，方便你选择想看的工具。
 
-![所有选型候选工具的六维雷达图总览](../../assets/posts/ai-team-platform-selection/radar-all.svg)
+<div class="cn-radar" data-cn-radar="all" data-cn-locale="zh-hans">
+  <noscript>如果浏览器未启用 JavaScript，可以参考下方的比较表与各工具说明。</noscript>
+</div>
 
-图上的 1～6 依次代表：①容易上手、②自主控制、③团队共享、④本地执行灵活性、⑤工作对话控制、⑥省维护。越靠外圈越符合该维度；有足够资料的维度才标注，空白表示未充分评估。这是选型时的定性判断，并非实测跑分。T3 Code、Codex 等执行工具属于另一层基础设施，上一节已经介绍，这里集中比较用户直接接触的平台。
+点击工具名称即可显示或隐藏它的评估，默认比较主要三款，也可以一次显示全部。六个维度越靠外圈越符合该项需求。这是选型时的定性判断；部分维度尚未充分评估的工具以虚线或点呈现，不补上没有依据的分数。
 
 ### 为什么我没有优先选择其他方案？
 
@@ -135,14 +139,20 @@ OpenMausBot 的[多 Thread（独立工作对话）](https://github.com/milind-so
 | [Sumus](https://sumus.ai/) | 群聊和多人协作很吸引人，但仍是官方云服务。[Credits 用量计费](https://sumus.ai/pricing)需要估算，目前本地 Agent 不扣 Credits 的规则也可能随着[服务条款](https://sumus.ai/terms-of-service)改变。自行部署、定制工具和数据掌控仍待确认。 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) | 能把 AI 助手接入 LINE 等熟悉的即时通信软件，很适合做企业沟通入口；完整的公司共享工作空间仍是我选择 Rakazo 的主要考虑。 |
 
-另外，初步筛选时，Viktor 偏 Slack／Teams 企业协作，Instinct 偏个人助手；Devin 偏软件开发，Claude Cowork 主要使用 Claude 生态，Manus 偏交付单次任务成果，ChatGPT Dots 和 Meta Muse 则值得持续观察。对我来说，这些方案在自行部署、自主集成或完整 AI 团队定位上，各有一些不符合目前目标的地方。它们的初步定位可以参考[产品比较目录](https://openbot.run/compare)。
-
 目前我把它们留作备选或补充组件，先专注于已经收敛的主要方案。
 
 ## 我的结论
 
-对于第一次使用 AI 团队的人，我会先推荐 Grok Bot，从真正的日常工作开始养成习惯。对于想要自行部署、掌握数据和让多人共同使用 AI 助手的中小企业，我会优先评估 Rakazo。对于已经熟悉 AI 工具、经常操作本地文件或工程项目的人，OpenMausBot 很值得尝试。
+整体来说，如果你是刚开始引入 AI，省事最重要，愿意多花一点钱来少折腾，那么自然还是 Grok Bot 最好。简单易用，足够直观。
+
+但如果你是进阶用户，对 LLM、AI 等非常熟悉，可能自己也使用过 Coding Agent，例如 Codex、Claude Code 等通过 CLI（命令行界面）编写代码的工具，那么 OpenMausBot 可能更适合你。但从我的使用经验来看，它其实不太适合普通企业使用（而且如果没付费，还会一直弹出讨厌的促销）。
+
+对于想要自行部署、掌握数据和让多人共同使用 AI 助手的中小企业，我会优先使用 Rakazo。
 
 对我来说，企业 AI 导入的价值，在于整理好公司的实际工作流程，配置好助手、数据和工具的权限，让员工用得顺手。这些能力可以随着公司一起积累，AI 团队平台则可以随着需求演进。
 
-**架构上保留选择的自由，让员工操作时尽量简单。** 这就是我目前的选型结论。
+**架构上保留选择的自由，让员工操作时尽量简单。Rakazo 恰好处于一个平衡点。**
+
+很多中小企业主都很喜欢 Grok Bot（像用 LINE 一样简单），而很多 AI 的进阶用户喜欢 OpenMausBot，因为控制能力强，可以使用自己喜欢的模型。Rakazo 更像是结合了两者的优点。
+
+之后的系列，我们会来讨论如何引入 Rakazo，以及让它与你的工作流程融合在一起。

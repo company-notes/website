@@ -56,6 +56,7 @@ extra_css:
   - stylesheets/site.css
 extra_javascript:
   - javascripts/site.js
+  - javascripts/radar.js
 extra:
   locale: zh-hant
   alternate:
