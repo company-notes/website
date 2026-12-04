@@ -28,11 +28,22 @@ for(const root of roots){
   buttons[0].click();assert.equal(displayed().length,3);
   if(full){
     actions[1].click();assert.equal(displayed().length,10);
-    const hermes=displayed().find(n=>n.attributes['data-cn-radar-series']==='Hermes Agent');
-    assert.equal(all(hermes,n=>n.tag==='polygon').length,0);
-    assert.ok(all(hermes,n=>n.attributes['stroke-dasharray']==='6 4').length>0);
-    assert.equal(all(hermes,n=>n.tag==='circle').length,5);
-    assert.equal(all(displayed()[0],n=>n.tag==='polygon').length,1);
+    for(const platform of displayed()){
+      const polygon=all(platform,n=>n.tag==='polygon');
+      assert.equal(polygon.length,1);
+      assert.equal(polygon[0].attributes.points.split(' ').length,6);
+      assert.notEqual(polygon[0].attributes.fill,'none');
+      assert.equal(all(platform,n=>n.tag==='circle').length,6);
+    }
+    assert.equal(all(root,n=>n.className==='cn-radar-reason').length,10);
+    assert.equal(all(root,n=>n.className==='cn-radar-partial').length,0);
+    assert.equal(all(root,n=>n.className==='cn-radar-hint').length,0);
+    const rows=all(root,n=>n.tag==='tbody')[0].children;
+    for(const row of rows)assert.ok(row.children.slice(1).every(cell=>/^[1-5]\/5$/.test(cell.textContent)));
+    const values=name=>rows.find(row=>row.children[0].textContent===name).children.slice(1).map(cell=>Number(cell.textContent[0]));
+    const hermes=values('Hermes Agent'),maus=values('OpenMausBot');
+    assert.ok(hermes[0]<maus[0] && hermes[1]>maus[1] && hermes[5]<maus[5]);
+    assert.ok(all(root,n=>n.tag==='a').every(n=>n.attributes.href.startsWith('https://')));
     actions[0].click();assert.equal(displayed().length,3);
   }
   actions.at(-1).click();assert.equal(displayed().length,0);
@@ -42,4 +53,4 @@ for(const root of roots){
 }
 vm.runInNewContext(src,{document});
 for(const root of roots)assert.equal(all(root,n=>n.className==='cn-radar-legend').length,1);
-console.log('Interactive radar: 3 languages, 2 chart modes, toggles, show/hide all, missing dimensions, data table, idempotency passed.');
+console.log('Interactive radar: 3 languages, 2 chart modes, toggles, show/hide all, all six scores and source rationale, data table, idempotency passed.');

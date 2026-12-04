@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Choosing an AI team platform</title><desc id="desc">Three different paths from chat to collaboration to customizable tools on a common choice spectrum.</desc>
+<rect width="1200" height="720" fill="#D8D2F3"/>
+<path d="M-100 170 180-110M1020 830 1300 550" stroke="#B2A7DD" stroke-width="160"/>
+<g stroke="#30333D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M170 525H1028m-38-27 38 27-38 27" fill="none"/>
+<path d="M230 525V455M600 525V455M970 525V455" fill="none"/>
+<rect x="80" y="150" width="300" height="300" rx="20" fill="#F8D87B"/>
+<rect x="450" y="150" width="300" height="300" rx="20" fill="#C1E5D2"/>
+<rect x="820" y="150" width="300" height="300" rx="20" fill="#EE795E"/>
+<path d="M133 215h194v122h-90l-42 37v-37h-62z" fill="#FFF5DE"/>
+<circle cx="181" cy="276" r="8" fill="#30333D"/><circle cx="230" cy="276" r="8" fill="#30333D"/><circle cx="279" cy="276" r="8" fill="#30333D"/>
+<path d="M600 248 530 337m70-89 70 89m-140 0h140" fill="none"/>
+<circle cx="600" cy="242" r="34" fill="#F8D87B"/><circle cx="525" cy="343" r="34" fill="#FFF5DE"/><circle cx="675" cy="343" r="34" fill="#FFF5DE"/>
+<path d="M873 220h194v155H873z" fill="#30333D"/><path d="m910 266 32 30-32 30m55 0h62" stroke="#FFF5DE" fill="none"/>
+<circle cx="230" cy="525" r="18" fill="#F8D87B"/><circle cx="600" cy="525" r="18" fill="#C1E5D2"/><circle cx="970" cy="525" r="18" fill="#EE795E"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" text-anchor="middle" font-weight="900" fill="#30333D">
+<text x="230" y="422" font-size="34">CHAT</text><text x="600" y="422" font-size="34">TEAM</text><text x="970" y="422" font-size="34">CONTROL</text>
+<text x="600" y="637" font-size="43" letter-spacing="2">CHOOSE YOUR AI TEAM</text>
+</g></svg>

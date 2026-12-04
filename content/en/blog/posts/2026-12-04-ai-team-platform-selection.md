@@ -7,8 +7,8 @@ categories: [Playbooks]
 tags: [AI-team, Grok-Bot, Rakazo, OpenMausBot, self-hosting]
 featured: true
 featured_order: 1
-featured_image: assets/covers/organization.svg
-featured_image_alt: "Illustration of connected AI teams and business systems"
+featured_image: assets/covers/ai-team-selection.svg
+featured_image_alt: "An AI platform selection illustration from chat to teamwork and customizable control"
 status: published
 ---
 
@@ -41,7 +41,7 @@ If you're just getting started with Grok Bot or considering AI assistants for yo
 The spectrum describes **the learning curve and degree of control in the user interface**. Rakazo's position in the middle doesn't mean that self-hosting it is easier than installing a desktop app. User experience and administrator workload are different things.
 
 <div class="cn-radar" data-cn-radar="main" data-cn-locale="en">
-  <noscript><img src="../../assets/posts/ai-team-platform-selection/radar-en.svg" alt="Six-axis comparison of ease of use, platform control, team sharing, local execution, thread control and maintenance"></noscript>
+  <noscript>If JavaScript is disabled, refer to the comparison table and tool descriptions below.</noscript>
 </div>
 
 Select a tool's name to toggle its comparison. Further out means a stronger fit for that criterion. This is a qualitative selection illustration, not a measured performance, security, or reliability score.
@@ -125,13 +125,15 @@ There are plenty of other interesting products. This radar chart brings together
   <noscript>If JavaScript is disabled, refer to the comparison table and tool descriptions below.</noscript>
 </div>
 
-Select a tool's name to show or hide its assessment. The three main candidates are selected by default, and you can also show all of them. Further out means a stronger fit for that criterion. This is a qualitative selection assessment; tools with insufficient evidence for some dimensions are shown with dashed lines or dots rather than unsupported scores.
+Toggle a platform by selecting its name. The main three are selected by default, and all can be shown at once. All six criteria use a 1–5 scale, with higher scores indicating a stronger fit. Expand “View assessment data” for scores, reasons in axis order, and source documentation.
+
+**Assessment criteria (December 4, 2026):** For everyday small-business use, 1 means limited capability or substantial effort, 3 means adequate, and 5 means a clear strength. Ease of use covers employee workflows and initial setup; platform control covers models, tools, source and commercial licensing; team sharing covers membership, shared workspaces and permissions; local execution covers local, server and isolated environments; thread control covers independent work, resumption and context management; low upkeep covers the ongoing burden of typical deployments. These are relative editorial judgments based on documentation, public features and usage experience, not controlled benchmarks or security certification. Scores do not measure price.
 
 ### Why aren't the other options my first choice?
 
 | Tool | My trade-off |
 | --- | --- |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Very flexible, but in my desktop experience, the interface and troubleshooting were too complicated for ordinary employees to handle independently. |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | More engineer-oriented than OpenMausBot: granular control of models, skills, execution environments and sessions. In my desktop experience, setup and troubleshooting still have a high learning curve, making independent use harder for ordinary employees. |
 | [OpenClaw](https://github.com/openclaw/openclaw) | A powerful ecosystem with extensive customization, but setup, permissions and maintenance are more complex. I'd reserve it for technically supported environments. |
 | [Paperclip](https://github.com/paperclipai/paperclip) | Excellent for managing AI organizations, tasks and budgets, but closer to project management. I want ordinary staff to be able to talk directly to their assistants. |
 | [Nightly OpenBot](https://github.com/nightly-labs/openbot) | Local use and self-hosting are possible, but its [commercial license](https://openbot.run/commercial-license) includes per-user seat conditions. Businesses need to consider long-term licensing costs and vendor dependence. |

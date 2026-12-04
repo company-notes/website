@@ -496,3 +496,8 @@ a:active,button:active { opacity:.83; }
 .md-typeset .cn-radar-table { margin:0; white-space:nowrap; }
 .md-typeset .cn-radar [hidden] { display:none!important; }
 @media(max-width:600px) { .md-typeset .cn-radar { padding:.4rem; } .md-typeset .cn-radar button { min-height:40px; font-size:.72rem; } }
+
+/* Source-backed comparison notes, scoped to the expanded radar details. */
+.cn-radar-reason { padding:.75rem 0; border-bottom:1px solid var(--color-rule); }
+.cn-radar-reason p { margin:.35rem 0; line-height:1.6; }
+.cn-radar-sources { display:flex; flex-wrap:wrap; gap:.35rem .8rem; font-size:.72rem; overflow-wrap:anywhere; }

@@ -7,8 +7,8 @@ categories: [Playbooks]
 tags: [AI-team, Grok-Bot, Rakazo, OpenMausBot, self-hosting]
 featured: true
 featured_order: 1
-featured_image: assets/covers/organization.svg
-featured_image_alt: "不同 AI 团队与企业系统连接的插画"
+featured_image: assets/covers/ai-team-selection.svg
+featured_image_alt: "从聊天、团队协作到自主控制的 AI 助手平台选型插画"
 status: published
 ---
 
@@ -41,7 +41,7 @@ status: published
 这条光谱主要说明**用户界面的操作门槛和控制程度**。Rakazo 位于两者之间，并不代表自建 Rakazo 比安装桌面应用更简单；用户操作和管理员维护是两回事。
 
 <div class="cn-radar" data-cn-radar="main" data-cn-locale="zh-hans">
-  <noscript><img src="../../assets/posts/ai-team-platform-selection/radar-zh-hans.svg" alt="六维雷达图：上手难度、自主控制、团队共享、本地执行灵活性、工作对话控制与维护负担"></noscript>
+  <noscript>如果浏览器未启用 JavaScript，可以参考下方比较表及工具说明。</noscript>
 </div>
 
 点击工具名称可以开关比较。越靠外圈表示越符合该维度；这是定性选型示意，并非性能、安全或稳定性的实测分数。
@@ -125,13 +125,15 @@ OpenMausBot 的[多 Thread（独立工作对话）](https://github.com/milind-so
   <noscript>如果浏览器未启用 JavaScript，可以参考下方的比较表与各工具说明。</noscript>
 </div>
 
-点击工具名称即可显示或隐藏它的评估，默认比较主要三款，也可以一次显示全部。六个维度越靠外圈越符合该项需求。这是选型时的定性判断；部分维度尚未充分评估的工具以虚线或点呈现，不补上没有依据的分数。
+点击工具名称即可开关比较，默认显示主要三款，也可以一次显示全部。六项评分均为 1～5 分，越靠外圈越符合该项需求。展开「查看评估数据」，可以看到各项分数、按六个维度顺序排列的理由及原始资料链接。
+
+**评分标准（2026 年 12 月 4 日）**：以中小企业日常使用为场景，1 分代表能力有限或操作负担较重，3 分代表基本可用，5 分代表该维度优势明显。容易上手看员工日常操作及初始配置；自主控制看模型、工具、源代码和商用许可；团队共享看成员、共享工作空间及权限；本地执行灵活性看可用的本地、服务器及隔离环境；工作对话控制看独立工作、续接及上下文管理；省维护看典型部署的日常管理负担。这是根据官方文档、公开功能及使用经验做出的相对选型评估，并非十款工具同条件实测或安全认证。各分数也不代表价格高低。
 
 ### 为什么我没有优先选择其他方案？
 
 | 工具 | 我的取舍 |
 | --- | --- |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | 功能非常灵活，但我实际使用桌面版时，界面和排错门槛太高，普通员工遇到问题很难自己处理。 |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | 比 OpenMausBot 更偏工程师使用：可以深入控制模型、技能、执行环境与 Session。我实际使用桌面版时，配置及排错门槛仍然很高，因此普通员工较难独立使用。 |
 | [OpenClaw](https://github.com/openclaw/openclaw) | 生态和扩展能力很强，但设置、权限及维护比较复杂，我会把它留给有技术人员支持的进阶环境。 |
 | [Paperclip](https://github.com/paperclipai/paperclip) | 很适合管理 AI 组织、任务和预算，但更像项目管理工具；我希望普通员工可以直接找助手聊天做事。 |
 | [Nightly OpenBot](https://github.com/nightly-labs/openbot) | 可以在本地使用及自行部署，但[商业许可](https://openbot.run/commercial-license)仍有按用户席位的条件；企业长期采用时要考虑许可成本及对官方的依赖。 |

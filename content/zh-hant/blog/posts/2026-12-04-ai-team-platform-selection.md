@@ -7,8 +7,8 @@ categories: [Playbooks]
 tags: [AI-team, Grok-Bot, Rakazo, OpenMausBot, self-hosting]
 featured: true
 featured_order: 1
-featured_image: assets/covers/organization.svg
-featured_image_alt: "不同 AI 團隊與企業系統串接的插畫"
+featured_image: assets/covers/ai-team-selection.svg
+featured_image_alt: "從聊天、團隊協作到自主控制的 AI 助理平台選型插畫"
 status: published
 ---
 
@@ -41,7 +41,7 @@ status: published
 這條光譜主要在說**使用介面的操作門檻與控制程度**。Rakazo 位於兩者之間，並不代表它的自架工作比桌面安裝更簡單；這是使用者操作與管理者維護兩件不同的事。
 
 <div class="cn-radar" data-cn-radar="main" data-cn-locale="zh-hant">
-  <noscript><img src="../../assets/posts/ai-team-platform-selection/radar-zh-hant.svg" alt="六角比較圖：上手難度、自主控制、團隊共享、本機執行彈性、工作對話控制與維護負擔"></noscript>
+  <noscript>若瀏覽器未啟用 JavaScript，可參考下方比較表及工具說明。</noscript>
 </div>
 
 點選工具名稱可以開關比較。越往外圈表示越符合該面向；這是定性選型示意，並非效能、資安或穩定性的實測分數。
@@ -125,13 +125,15 @@ OpenMausBot 的[多 Thread（獨立工作對話）](https://github.com/milind-so
   <noscript>若瀏覽器未啟用 JavaScript，可參考下方比較表與各工具的說明。</noscript>
 </div>
 
-點選工具名稱即可顯示或隱藏它的評估，預設比較主要三套，也可以一次顯示全部。六個面向越往外圈越符合該項需求。這是選型時的定性判斷；部分面向尚未充分評估的工具以虛線或點呈現，不補上沒有依據的分數。
+點選工具名稱即可開關比較，預設顯示主要三套，也可以一次顯示全部。六項評分皆為 1～5 分，越外圈越符合該項需求。展開「查看評估資料」，可以看到各項分數、依六個面向順序排列的理由及原始資料連結。
+
+**評分基準（2026 年 12 月 4 日）**：以中小企業日常使用為情境，1 分代表能力有限或操作負擔較重，3 分代表基本可用，5 分代表該面向優勢明顯。容易上手看員工日常操作及初始設定；自主控制看模型、工具、原始碼及商用授權；團隊共享看成員、共享工作區與權限；本機執行彈性看可用的本機、伺服器及隔離環境；工作對話控制看獨立工作、續接與脈絡管理；省維護看典型部署的日常管理負擔。這是依官方文件、公開功能及使用經驗做的相對選型評估，並非十套工具同條件實測或資安認證。各分數也不代表價格高低。
 
 ### 為什麼我沒有優先選其他方案？
 
 | 工具 | 我的取捨 |
 | --- | --- |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | 功能很有彈性，但我實際使用桌面版時，介面與錯誤排除門檻太高；一般員工遇到問題不容易自己處理。 |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | 比 OpenMausBot 更偏工程師使用：可深入控制模型、技能、執行環境與 Session。我實際使用桌面版時，設定及排錯門檻仍然很高，因此一般員工較難獨立使用。 |
 | [OpenClaw](https://github.com/openclaw/openclaw) | 生態與擴充能力很強，但設定、權限和維護比較複雜，我會把它留給有技術人員的進階環境。 |
 | [Paperclip](https://github.com/paperclipai/paperclip) | 很適合管理 AI 組織、任務與預算，但更像專案管理工具；我希望一般員工可以直接找助理聊天做事。 |
 | [Nightly OpenBot](https://github.com/nightly-labs/openbot) | 可本機使用及自架，但[商業授權](https://openbot.run/commercial-license)仍有按使用者席次的條件；企業長期採用時，要考慮授權成本與對原廠的依賴。 |
