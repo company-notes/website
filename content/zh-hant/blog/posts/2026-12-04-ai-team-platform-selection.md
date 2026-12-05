@@ -28,7 +28,7 @@ status: published
 
 另一個缺點也很明顯，就是貴。正因為沒有辦法比較進階地操控它，在我的使用經驗裡，很容易就把用量燒光。模型處理文字會消耗 token（模型計算文字用量的基本單位），平台也有自己的使用額度限制。為了讓操作盡量簡單，很多設定甚至連畫面都沒有，只能一直跟助理講話，而每一次講話都可能再消耗用量。
 
-我比較了很多套不同的軟體跟方案，因為在 Grok Bot 紅了以後，有非常多的人去做類似的事情。主要研究的包括 [Grok Bot](https://x.ai/news/grok-bot-1-0)、[Rakazo](https://github.com/elie222/rakazo)、[OpenMausBot](https://github.com/milind-soni/OpenMausBot)、[Hermes Agent](https://github.com/NousResearch/hermes-agent)、[OpenClaw](https://github.com/openclaw/openclaw)、[Paperclip](https://github.com/paperclipai/paperclip)、[Nightly OpenBot](https://github.com/nightly-labs/openbot)、[LobeHub](https://lobehub.com/zh-TW)、[Sumus](https://sumus.ai/)、[AstrBot](https://github.com/AstrBotDevs/AstrBot)。如果以最接近 Grok Bot 的設計來看，我認為最值得放在一起比較的就是 Grok Bot、Rakazo、OpenMausBot 這三套，所以這篇文章會以這三套為主。
+我比較了很多套不同的軟體跟方案，因為在 Grok Bot 紅了以後，有非常多的人去做類似的事情。主要研究的包括 [Grok Bot](https://x.ai/news/grok-bot-1-0)、[Rakazo](https://github.com/elie222/rakazo)、[OpenMausBot](https://github.com/milind-soni/OpenMausBot)、[Hermes Agent](https://github.com/NousResearch/hermes-agent)、[OpenClaw](https://github.com/openclaw/openclaw)、[Paperclip](https://github.com/paperclipai/paperclip)、[OpenBot](https://github.com/nightly-labs/openbot)、[LobeHub](https://lobehub.com/zh-TW)、[Sumus](https://sumus.ai/)、[AstrBot](https://github.com/AstrBotDevs/AstrBot)。如果以最接近 Grok Bot 的設計來看，我認為最值得放在一起比較的就是 Grok Bot、Rakazo、OpenMausBot 這三套，所以這篇文章會以這三套為主。
 
 **只講結論的話，我認為 Rakazo 是最適合中小企業的。**
 
@@ -136,7 +136,7 @@ OpenMausBot 的[多 Thread（獨立工作對話）](https://github.com/milind-so
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | 比 OpenMausBot 更偏工程師使用：可深入控制模型、技能、執行環境與 Session。我實際使用桌面版時，設定及排錯門檻仍然很高，因此一般員工較難獨立使用。 |
 | [OpenClaw](https://github.com/openclaw/openclaw) | 生態與擴充能力很強，但設定、權限和維護比較複雜，我會把它留給有技術人員的進階環境。 |
 | [Paperclip](https://github.com/paperclipai/paperclip) | 很適合管理 AI 組織、任務與預算，但更像專案管理工具；我希望一般員工可以直接找助理聊天做事。 |
-| [Nightly OpenBot](https://github.com/nightly-labs/openbot) | 可本機使用及自架，但[商業授權](https://openbot.run/commercial-license)仍有按使用者席次的條件；企業長期採用時，要考慮授權成本與對原廠的依賴。 |
+| [OpenBot](https://github.com/nightly-labs/openbot) | 可本機使用及自架，但[商業授權](https://openbot.run/commercial-license)仍有按使用者席次的條件；企業長期採用時，要考慮授權成本與對原廠的依賴。 |
 | [LobeHub](https://lobehub.com/zh-TW) | 功能完整，也能自架；但部分[企業管理功能](https://lobehub.com/enterprise)屬付費版本，修改後商業散布也有[額外授權條件](https://github.com/lobehub/lobehub/blob/canary/LICENSE)。長期客製的自由度比 Rakazo 少。 |
 | [Sumus](https://sumus.ai/) | 群聊與多人協作很吸引人，但仍是原廠雲端服務。[Credits 用量計費](https://sumus.ai/pricing)需要估算，目前本機 Agent 不扣 Credits 的規則也可能隨[服務條款](https://sumus.ai/terms-of-service)改變。自架、客製工具及資料掌控仍有待確認。 |
 | [AstrBot](https://github.com/AstrBotDevs/AstrBot) | 可以把 AI 助理接入 LINE 等熟悉的通訊軟體，很適合當企業的溝通入口；完整的公司共享工作空間仍是我選 Rakazo 的主要考量。 |

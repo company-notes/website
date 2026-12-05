@@ -138,7 +138,7 @@
     }
   },
   {
-    "name": "Nightly OpenBot",
+    "name": "OpenBot",
     "values": [
       3,
       3,
