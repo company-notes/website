@@ -32,7 +32,15 @@ class SubscriptionPage:
 
     def subscribe(self, link):
         target = link.get_attribute('href')
+        opensNewTab = link.get_attribute('target') == '_blank'
+        handles = self.browser.window_handles
         link.click()
+
+        if opensNewTab:
+            self.wait.until(EC.new_window_is_opened(handles))
+            newHandle = next(handle for handle in self.browser.window_handles if handle not in handles)
+            self.browser.switch_to.window(newHandle)
+
         self.wait.until(EC.url_to_be(target))
 
     def openArticle(self, path):
