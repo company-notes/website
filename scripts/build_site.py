@@ -85,6 +85,7 @@ class SiteBuilder:
         domain = urlparse(self.config.siteURL).hostname
         (self.site / 'CNAME').write_text(domain + '\n', encoding='utf-8')
         (self.site / '.nojekyll').write_text('', encoding='utf-8')
+
         sitemaps = ''.join(f'Sitemap: {self.config.localizedURL(locale)}sitemap.xml\n'
                            for locale in self.config.locales.values())
         (self.site / 'robots.txt').write_text('User-agent: *\nAllow: /\n' + sitemaps,
@@ -98,12 +99,14 @@ class SiteBuilder:
         if self.site.exists():
             shutil.rmtree(self.site)
         self.site.mkdir()
+
         for locale in self.config.locales.values():
             self._buildLocale(locale)
 
         finalize(self.site)
         SiteFeeds(self.config, self.root).write(self.site)
         self._writeHostingFiles()
+
         print('Done: three localized sites and RSS feeds.')
 
 

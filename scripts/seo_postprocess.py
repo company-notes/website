@@ -270,6 +270,7 @@ def finalize(site: Path) -> None:
         old = path.read_text(encoding='utf-8')
         path.write_text(update_head(old, locale=locale, route=route, pages=pages), encoding='utf-8')
     update_sitemaps(site, pages)
+
     print(f'SEO metadata verified and updated on {len(pages)} content pages across 3 locales.')
 
 
