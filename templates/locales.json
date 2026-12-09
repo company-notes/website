@@ -1,14 +1,5 @@
 {
   "zh-hant": {
-    "theme": "zh-Hant",
-    "description": "一個人與 AI 團隊的真實公司營運實驗、架構和工具。",
-    "nav": [
-      "首頁",
-      "文章",
-      "方法論",
-      "工具箱",
-      "關於"
-    ],
     "og_locale": "zh_TW",
     "rss_label": "RSS 訂閱"
   },

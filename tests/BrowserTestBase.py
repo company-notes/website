@@ -2,7 +2,6 @@
 
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 from threading import Thread
 from unittest import TestCase
 
@@ -10,11 +9,13 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 
+from tests import ROOT
+
 
 class BrowserTestBase(TestCase):
     @classmethod
     def setUpClass(cls):
-        site = Path(__file__).resolve().parents[1] / 'site'
+        site = ROOT / 'site'
         if not site.is_dir():
             raise RuntimeError('Build the site before running browser tests')
 

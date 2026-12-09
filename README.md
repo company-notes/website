@@ -80,7 +80,8 @@ used as feed identities; editing a post does not create a new identity.
 
 `scripts/RSS.py` owns XML serialization and has no MkDocs or brand dependency.
 `scripts/SiteFeeds.py` adapts the article catalog and site configuration; `SiteConfig.py`
-combines MkDocs language links with `templates/locales.json`. Other site generators
+reads the default navigation, locale links and description from `mkdocs.yml`;
+`templates/locales.json` adds translated settings and RSS labels. Other site generators
 can reuse the RSS serializer by supplying feed entries and their own policy.
 
 For the RSS-focused tests, install the test-only requirements and run:
@@ -91,4 +92,5 @@ For the RSS-focused tests, install the test-only requirements and run:
     python -m unittest tests.CoreFlowTest -v
 
 The core flow uses Chrome through Selenium against a local HTTP server serving
-actual built pages. The deployment workflow runs these tests before publishing.
+actual built pages at desktop and mobile widths, including both subscription entry
+points. The deployment workflow runs these tests before publishing.

@@ -1,6 +1,5 @@
 """Exercise publication and revision against actual generated feeds."""
 
-import sys
 from html import unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,8 +8,7 @@ import xml.etree.ElementTree as ET
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
+from tests import ROOT
 
 from SiteConfig import SiteConfig
 from SiteFeeds import SiteFeeds
@@ -85,3 +83,10 @@ class RSSFeedTest(TestCase):
             self.assertIn('Updated title & 企業', revised.findtext('title'), 'Title revision was lost')
             self.assertEqual(unescape(revised.findtext('description')), 'A summary <with> & Unicode 文章',
                              'Feed must contain the localized metadata summary, not article body')
+
+        snapshots = {locale.key: (self.site / locale.prefix / 'feed.xml').read_bytes()
+                     for locale in self.config.locales.values()}
+        self.feeds.write(self.site)
+        for locale in self.config.locales.values():
+            self.assertEqual((self.site / locale.prefix / 'feed.xml').read_bytes(),
+                             snapshots[locale.key], 'An unchanged rebuild must preserve the feed')

@@ -42,7 +42,7 @@ class SiteBuilder:
     def validateSources(self):
         validate()
         for locale in self.config.locales:
-            for path in self.config.NAV_PATHS:
+            for path in self.config.navPaths:
                 if not (self.root / 'content' / locale / path).is_file():
                     raise ValueError(f'Missing {locale}/{path}')
 
@@ -56,7 +56,7 @@ class SiteBuilder:
             'docs_dir': f'content/{locale.key}',
             'site_dir': str(self.site / locale.prefix),
             'edit_uri': f'edit/main/content/{locale.key}/',
-            'nav': [{label: path} for label, path in zip(locale.nav, self.config.NAV_PATHS)]
+            'nav': [{label: path} for label, path in zip(locale.nav, self.config.navPaths)]
         })
         config['theme']['language'] = locale.theme
         config['extra']['locale'] = locale.key
