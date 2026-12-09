@@ -2,8 +2,9 @@
 from pathlib import Path
 from datetime import date,datetime
 import re,sys,yaml
+from SiteConfig import SiteConfig
 ROOT=Path(__file__).resolve().parents[1]
-LANGS=('zh-hant','en','zh-hans')
+LANGS=tuple(SiteConfig(ROOT).locales)
 CATEGORIES={'Field Notes','Playbooks','Toolkit'}
 SLUG=re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 def meta(path):
@@ -13,7 +14,8 @@ def meta(path):
     except (ValueError,yaml.YAMLError) as e:raise ValueError(f'{path}: invalid YAML: {e}') from e
     if not isinstance(data,dict):raise ValueError(f'{path}: expected a YAML mapping')
     return data
-def check_post(path,locale):
+def check_post(path, locale, *, root=None):
+    root = ROOT if root is None else root
     d=meta(path)
     for key in ('title','date','slug','description','categories','tags','featured_image','status'):
         if key not in d:raise ValueError(f'{path}: missing {key}')
@@ -29,7 +31,7 @@ def check_post(path,locale):
     image=str(d['featured_image'])
     if not image.startswith('assets/covers/') or '..' in image or not image.endswith(('.png','.jpg','.jpeg','.webp','.svg')):
         raise ValueError(f'{path}: invalid featured_image path')
-    if not (ROOT/'shared'/'assets'/'covers'/image.removeprefix('assets/covers/')).is_file():
+    if not (root / 'shared/assets/covers' / image.removeprefix('assets/covers/')).is_file():
         raise ValueError(f'{path}: featured_image does not exist: {image}')
     return d
 def validate():

@@ -65,3 +65,7 @@
 - 工具箱的「可直接使用的工具」會以**表格**呈現：縮圖與名稱、用途、使用連結。資源要在 `templates/toolkit_resources.json` 加上 `image`、各語系的 `image_alt`，並提供 `columns` 三欄標題。
 - 新工具的 SVG 插畫放在 `shared/assets/toolkit/`；建置程序會自動複製到所有語系的 `assets/toolkit/`。保持為純 SVG 原始檔（具 `viewBox`、`title`、`desc`），文字與色彩清楚且縮小後仍可辨識。
 - 表格 HTML/CSS 分別由 `scripts/render_home.py` 與 `shared/stylesheets/site.css` 控制。以表格呈現便於未來增加多個 Bot／工具；手機版允許橫向捲動。
+
+## RSS 訂閱
+
+正式文章隨網站建置自動進入對應語系的 RSS；摘要取自同一份 frontmatter 的 `description`，永久識別使用文章 URL。維持原有 slug 與發表日期，修改文章時即會更新同一項目。待審稿與私人草稿不進入訂閱來源。詳細建置與測試指令見 [README](../README.md#rss-subscriptions)。

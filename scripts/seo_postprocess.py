@@ -16,14 +16,15 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-import yaml
+from check_content import meta
+from SiteConfig import SiteConfig
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_ROOT = 'https://company-notes.com'
-LOCALES = {'zh-hant': ('', 'zh-Hant', 'zh_TW'),
-           'en': ('en', 'en', 'en_US'),
-           'zh-hans': ('zh-hans', 'zh-Hans', 'zh_CN')}
+SITE_CONFIG = SiteConfig(ROOT)
+SITE_ROOT = SITE_CONFIG.siteURL.rstrip('/')
+LOCALES = {key: (locale.prefix, locale.language, locale.ogLocale)
+           for key, locale in SITE_CONFIG.locales.items()}
 CATEGORIES = {'Field Notes': 'field-notes', 'Playbooks': 'playbooks', 'Toolkit': 'toolkit'}
 VIDEO_SLUG = 'openwhispr-groq-cloudflare-typeless'
 VIDEO_NAMES = {'zh-hant': 'OpenWhispr 語音輸入：最後的成果',
@@ -72,10 +73,7 @@ def post_metadata(locale: str, route: str) -> dict | None:
     source = page_source(locale, route)
     if not source or '/blog/posts/' not in source.as_posix():
         return None
-    body = source.read_text(encoding='utf-8')
-    if not body.startswith('---\n'):
-        raise ValueError(f'Missing front matter in {source}')
-    data = yaml.safe_load(body.split('---\n', 2)[1])
+    data = meta(source)
     if data.get('slug') != route.split('/')[1]:
         raise ValueError(f'Slug mismatch: {source}')
     return data

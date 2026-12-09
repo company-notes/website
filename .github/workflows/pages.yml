@@ -27,15 +27,19 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: Install dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt -r REQUIREMENTS_TEST.txt
       - name: Test editorial metadata and home article placement
         run: python -m unittest discover -s tests -v
+      - name: Test RSS editorial publication and revisions
+        run: python -m unittest tests.RSSFeedTest -v
       - name: Test locale routing on pages and article deep links
         run: node tests/test_locale_redirect.cjs
       - name: Test interactive radar comparisons
         run: node tests/test_radar.cjs
       - name: Build site (3 languages)
         run: python scripts/build_site.py
+      - name: Test reader subscription in real Chrome
+        run: python -m unittest tests.CoreFlowTest -v
       - name: Verify generated pages
         run: |
           test -f site/index.html

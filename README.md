@@ -69,3 +69,26 @@ Background color and locale selectors continue to work on the published website.
 - Explicit `/en/` and `/zh-hans/` links always take precedence over automatic detection. Using the language menu saves the manual choice in local storage; visiting an unprefixed URL can therefore honor it later.
 - GitHub Pages serves static HTML, so the automatic redirect is client-side JavaScript. Search engines without JavaScript still see the canonical Traditional Chinese document and the site's alternate-language URLs.
 - Run `node tests/test_locale_redirect.cjs` to validate deep links and preferences locally.
+
+## RSS subscriptions
+
+Each localized site publishes a summary-only RSS 2.0 feed at its own `feed.xml`.
+The header, footer and HTML discovery metadata point to the current locale.
+Only `status: published` posts without `draft: true` are included. Titles, summaries
+and dates come from the existing Markdown metadata. Permanent article URLs are
+used as feed identities; editing a post does not create a new identity.
+
+`scripts/RSS.py` owns XML serialization and has no MkDocs or brand dependency.
+`scripts/SiteFeeds.py` adapts the article catalog and site configuration; `SiteConfig.py`
+combines MkDocs language links with `templates/locales.json`. Other site generators
+can reuse the RSS serializer by supplying feed entries and their own policy.
+
+For the RSS-focused tests, install the test-only requirements and run:
+
+    python -m pip install -r requirements.txt -r REQUIREMENTS_TEST.txt
+    python -m unittest tests.RSSFeedTest -v
+    python scripts/build_site.py
+    python -m unittest tests.CoreFlowTest -v
+
+The core flow uses Chrome through Selenium against a local HTTP server serving
+actual built pages. The deployment workflow runs these tests before publishing.

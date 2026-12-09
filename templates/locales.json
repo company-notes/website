@@ -1,0 +1,41 @@
+{
+  "zh-hant": {
+    "theme": "zh-Hant",
+    "description": "一個人與 AI 團隊的真實公司營運實驗、架構和工具。",
+    "nav": [
+      "首頁",
+      "文章",
+      "方法論",
+      "工具箱",
+      "關於"
+    ],
+    "og_locale": "zh_TW",
+    "rss_label": "RSS 訂閱"
+  },
+  "en": {
+    "theme": "en",
+    "description": "Field notes on running a real company with AI agents, systems and workflows.",
+    "nav": [
+      "Home",
+      "Writing",
+      "Playbooks",
+      "Toolkit",
+      "About"
+    ],
+    "og_locale": "en_US",
+    "rss_label": "RSS subscription"
+  },
+  "zh-hans": {
+    "theme": "zh",
+    "description": "一个人与 AI 团队的真实公司运营实验、架构和工具。",
+    "nav": [
+      "首页",
+      "文章",
+      "方法论",
+      "工具箱",
+      "关于"
+    ],
+    "og_locale": "zh_CN",
+    "rss_label": "RSS 订阅"
+  }
+}
