@@ -1,9 +1,8 @@
 """Company Notes article policies and source locations."""
 
-from datetime import date, datetime
 from pathlib import Path
 
-from nuwa_cms import ArticleCatalog, PublicationStatus
+from nuwa_cms import ArticleCatalog
 
 
 class EditorialCatalog(ArticleCatalog):
@@ -17,15 +16,9 @@ class EditorialCatalog(ArticleCatalog):
         path = article.path
         data = article.metadata
 
-        for key in ('title', 'date', 'slug', 'description', 'categories', 'tags', 'featured_image', 'status'):
+        for key in ('categories', 'tags', 'featured_image'):
             if key not in data:
                 raise ValueError(f'{path}: missing {key}')
-
-        article.slug
-        if not isinstance(data['date'], (date, datetime, str)):
-            raise ValueError(f'{path}: invalid date')
-        if data['status'] not in tuple(status.name.lower() for status in PublicationStatus):
-            raise ValueError(f'{path}: status must be review or published')
 
         if not isinstance(data['categories'], list) or len(data['categories']) != 1 or data['categories'][0] not in self.CATEGORIES:
             raise ValueError(f'{path}: categories must be one of {sorted(self.CATEGORIES)}')
