@@ -12,51 +12,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # true per-file lastmod, never a build timestamp
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt -r REQUIREMENTS_TEST.txt
-      - name: Test editorial metadata and home article placement
-        run: python -m unittest discover -s tests -v
-      - name: Test RSS editorial publication and revisions
-        run: python -m unittest tests.RSSFeedTest -v
-      - name: Test locale routing on pages and article deep links
-        run: node tests/test_locale_redirect.cjs
-      - name: Test interactive radar comparisons
-        run: node tests/test_radar.cjs
-      - name: Build site (3 languages)
-        run: python scripts/build_site.py
-      - name: Test reader subscription in real Chrome
-        run: python -m unittest tests.CoreFlowTest -v
-      - name: Verify generated pages
-        run: |
-          test -f site/index.html
-          test -f site/en/index.html
-          test -f site/zh-hans/index.html
-          test -f site/CNAME
-      - name: Re-audit generated SEO metadata and sitemaps
-        run: python scripts/check_seo.py
-      - name: Configure GitHub Pages
-        if: github.ref == 'refs/heads/main'
-        # Pages must already be enabled in Settings > Pages (Source: GitHub Actions).
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./site
+    uses: ./.github/workflows/validate.yml
+    with:
+      sourceRef: ${{ github.sha }}
+      publish: ${{ github.ref == 'refs/heads/main' }}
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: validate
@@ -68,6 +27,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

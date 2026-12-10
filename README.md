@@ -97,3 +97,9 @@ For the RSS-focused tests, install the test-only requirements and run:
 The core flow uses Chrome through Selenium against a local HTTP server serving
 actual built pages at desktop and mobile widths, including both subscription entry
 points. The deployment workflow runs these tests before publishing.
+
+## CMS compatibility
+
+The reusable `.github/workflows/validate.yml` runs the same complete website suite
+for the normal Pages workflow and for an exact Nuwa CMS candidate. Candidate tests
+never deploy or upload a Pages artifact. The committed CMS pin remains unchanged.
