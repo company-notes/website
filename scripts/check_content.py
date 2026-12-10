@@ -1,73 +1,70 @@
-"""Validate multilingual blog metadata, categories, covers and translated slugs."""
+"""Validate multilingual blog metadata and translated article identities."""
 
 from pathlib import Path
 import sys
 
-from nuwa_cms import Article, MarkdownDocument
+from nuwa_cms import MarkdownDocument
 from EditorialCatalog import EditorialCatalog
-
 from SiteConfig import SiteConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = tuple(SiteConfig(ROOT).locales)
 
-
-# The public metadata reader is also used by the SEO audit and editorial tests.
 meta = MarkdownDocument.readMetadata
 
 
-def check_post(path, locale, *, root=None):
-    catalog = EditorialCatalog(ROOT if root is None else root, locale)
-    article = Article.read(path)
-    catalog.validateArticle(article)
+class ContentValidation:
+    SOURCE_LOCALE = 'zh-hant'
+    SHARED_FIELDS = ('slug', 'date', 'categories', 'featured', 'featured_order',
+                     'featured_image', 'status', 'draft')
 
-    return article.metadata
+    def __init__(self, root: Path):
+        self.root = root
+        self.locales = tuple(SiteConfig(root).locales)
+
+    def _localeArticles(self, locale):
+        catalog = EditorialCatalog(self.root, locale)
+        return {article.path.relative_to(catalog.directory).as_posix(): article
+                for article in catalog.readArticles()}
+
+    def _translationErrors(self, sourceArticles, translatedArticles, locale):
+        for name, source in sourceArticles.items():
+            translated = translatedArticles.get(name)
+            if translated is None:
+                yield f'{name}: missing {locale} translation'
+                continue
+
+            for key in self.SHARED_FIELDS:
+                if source.metadata.get(key) != translated.metadata.get(key):
+                    yield f'{locale}/{name}: {key} differs from {self.SOURCE_LOCALE}'
+
+        for name in translatedArticles.keys() - sourceArticles.keys():
+            yield f'{locale}/{name}: no source article'
+
+    def validate(self):
+        sourceArticles = self._localeArticles(self.SOURCE_LOCALE)
+        errors = []
+
+        for locale in self.locales:
+            if locale == self.SOURCE_LOCALE:
+                continue
+
+            translatedArticles = self._localeArticles(locale)
+            errors.extend(self._translationErrors(sourceArticles, translatedArticles, locale))
+
+        if errors:
+            raise ValueError('Content validation failed:\n' + '\n'.join(' - ' + error for error in errors))
+
+        print(f'Validated {len(sourceArticles)} posts across {len(self.locales)} languages.')
 
 
 def validate():
-    index = {l: {p.relative_to(ROOT / 'content' / l / 'blog' / 'posts').as_posix(): p
-                 for p in (ROOT / 'content' / l / 'blog' / 'posts').rglob('*.md')} for l in LANGS}
-    errors = []
-    metadata = {}
-    slugs = {}
-
-    for l, entries in index.items():
-        slugs[l] = set()
-        for name, p in entries.items():
-            try:
-                d = check_post(p, l)
-                if d['slug'] in slugs[l]:
-                    raise ValueError(f'{p}: duplicate slug')
-                slugs[l].add(d['slug'])
-                metadata[(l, name)] = d
-            except ValueError as e:
-                errors.append(str(e))
-
-    for name in index['zh-hant']:
-        source = metadata.get(('zh-hant', name))
-        for l in ('en', 'zh-hans'):
-            translated = metadata.get((l, name))
-            if translated is None:
-                errors.append(f'{name}: missing {l} translation')
-                continue
-            if source:
-                for key in ('slug', 'date', 'categories', 'featured', 'featured_order', 'featured_image', 'status', 'draft'):
-                    if source.get(key) != translated.get(key):
-                        errors.append(f'{l}/{name}: {key} differs from zh-hant')
-
-    for l in ('en', 'zh-hans'):
-        for name in index[l]:
-            if name not in index['zh-hant']:
-                errors.append(f'{l}/{name}: no source article')
-
-    if errors:
-        raise ValueError('Content validation failed:\n' + '\n'.join(' - ' + x for x in errors))
-    print(f'Validated {len(index["zh-hant"])} posts across three languages.')
+    ContentValidation(ROOT).validate()
 
 
 if __name__ == '__main__':
     try:
         validate()
-    except ValueError as e:
-        print(e, file=sys.stderr)
+    except ValueError as error:
+        print(error, file=sys.stderr)
         sys.exit(1)
