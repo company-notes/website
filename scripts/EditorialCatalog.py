@@ -16,6 +16,7 @@ class EditorialCatalog(ArticleCatalog):
     def validateArticle(self, article):
         path = article.path
         data = article.metadata
+
         for key in ('title', 'date', 'slug', 'description', 'categories', 'tags', 'featured_image', 'status'):
             if key not in data:
                 raise ValueError(f'{path}: missing {key}')

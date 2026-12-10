@@ -26,6 +26,7 @@ class SiteBuilder:
 
     def prepareAssets(self):
         source = self.root / 'shared'
+
         for locale in self.config.locales:
             for subdir in ('stylesheets', 'javascripts', 'assets'):
                 BuildDirectory(self.root / 'content' / locale).copyAssets(

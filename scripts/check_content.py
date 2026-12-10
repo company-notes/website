@@ -20,6 +20,7 @@ def check_post(path, locale, *, root=None):
     catalog = EditorialCatalog(ROOT if root is None else root, locale)
     article = Article.read(path)
     catalog.validateArticle(article)
+
     return article.metadata
 
 
