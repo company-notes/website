@@ -4,7 +4,6 @@
 import argparse
 import copy
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 from urllib.parse import urlparse
@@ -13,7 +12,7 @@ import yaml
 
 from check_content import validate
 from render_home import render_homepages
-from RSS import RSSFeed
+from nuwa_cms import BuildDirectory, RSSFeed
 from SiteConfig import SiteConfig
 from SiteFeeds import SiteFeeds
 from seo_postprocess import finalize
@@ -29,15 +28,9 @@ class SiteBuilder:
         source = self.root / 'shared'
         for locale in self.config.locales:
             for subdir in ('stylesheets', 'javascripts', 'assets'):
-                directory = source / subdir
-                destination = self.root / 'content' / locale / subdir
-                destination.mkdir(parents=True, exist_ok=True)
+                BuildDirectory(self.root / 'content' / locale).copyAssets(
+                    source / subdir, Path(subdir))
 
-                for path in directory.rglob('*'):
-                    if path.is_file():
-                        target = destination / path.relative_to(directory)
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(path, target)
 
     def validateSources(self):
         validate()
@@ -96,9 +89,7 @@ class SiteBuilder:
         render_homepages()
         self.prepareAssets()
 
-        if self.site.exists():
-            shutil.rmtree(self.site)
-        self.site.mkdir()
+        BuildDirectory(self.site).reset()
 
         for locale in self.config.locales.values():
             self._buildLocale(locale)

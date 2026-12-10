@@ -78,11 +78,14 @@ Only `status: published` posts without `draft: true` are included. Titles, summa
 and dates come from the existing Markdown metadata. Permanent article URLs are
 used as feed identities; editing a post does not create a new identity.
 
-`scripts/RSS.py` owns XML serialization and has no MkDocs or brand dependency.
+[Nuwa CMS](https://github.com/nuwainfo/nuwa-cms) owns the reusable Markdown parser,
+article model and catalog, RSS generation, and build-directory operations.
+Install the reviewed package revision from `requirements.txt`. The local
+`EditorialCatalog.py` supplies Company Notes-specific validation.
 `scripts/SiteFeeds.py` adapts the article catalog and site configuration; `SiteConfig.py`
 reads the default navigation, locale links and description from `mkdocs.yml`;
 `templates/locales.json` adds translated settings and RSS labels. Other site generators
-can reuse the RSS serializer by supplying feed entries and their own policy.
+use the same CMS package with their own article policy and renderer.
 
 For the RSS-focused tests, install the test-only requirements and run:
 

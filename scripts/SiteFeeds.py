@@ -1,29 +1,11 @@
-"""Adapt Company Notes articles and localized configuration to RSS."""
+"""Configure the shared CMS feeds with Company Notes editorial rules."""
 
-from pathlib import Path
-from urllib.parse import urljoin
+from functools import partial
 
-from ArticleCatalog import ArticleCatalog
-from RSS import FeedEntry, RSSFeed
+from nuwa_cms import SiteFeeds as CMSFeeds
+from EditorialCatalog import EditorialCatalog
 
 
-class SiteFeeds:
-    def __init__(self, config, root: Path):
-        self.config = config
-        self.catalog = ArticleCatalog(root)
-
-    def _readEntries(self, locale):
-        baseURL = self.config.localizedURL(locale)
-        for article in self.catalog.readArticles(locale.key):
-            if not article.isPublished:
-                continue
-
-            data = article.metadata
-            yield FeedEntry(str(data['title']), urljoin(baseURL, article.route),
-                            str(data['description']).strip(), article.publishedDate)
-
-    def write(self, site: Path):
-        for locale in self.config.locales.values():
-            feed = RSSFeed(self.config.siteName, self.config.localizedURL(locale),
-                           locale.description, locale.language)
-            feed.write(site / locale.prefix, self._readEntries(locale))
+class SiteFeeds(CMSFeeds):
+    def __init__(self, config, root):
+        super().__init__(config, partial(EditorialCatalog, root))

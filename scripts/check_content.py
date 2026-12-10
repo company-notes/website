@@ -1,63 +1,26 @@
 """Validate multilingual blog metadata, categories, covers and translated slugs."""
 
 from pathlib import Path
-from datetime import date, datetime
-import re, sys, yaml
+import sys
+
+from nuwa_cms import Article, MarkdownDocument
+from EditorialCatalog import EditorialCatalog
 
 from SiteConfig import SiteConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = tuple(SiteConfig(ROOT).locales)
-CATEGORIES = {'Field Notes', 'Playbooks', 'Toolkit'}
-SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
 
-def meta(path):
-    text = path.read_text(encoding='utf-8')
-    if not text.startswith('---\n'):
-        raise ValueError(f'{path}: YAML front matter missing')
-
-    try:
-        data = yaml.safe_load(text.split('---\n', 2)[1])
-    except (ValueError, yaml.YAMLError) as e:
-        raise ValueError(f'{path}: invalid YAML: {e}') from e
-
-    if not isinstance(data, dict):
-        raise ValueError(f'{path}: expected a YAML mapping')
-    return data
+# The public metadata reader is also used by the SEO audit and editorial tests.
+meta = MarkdownDocument.readMetadata
 
 
 def check_post(path, locale, *, root=None):
-    root = ROOT if root is None else root
-    d = meta(path)
-    for key in ('title', 'date', 'slug', 'description', 'categories', 'tags', 'featured_image', 'status'):
-        if key not in d:
-            raise ValueError(f'{path}: missing {key}')
-
-    if not SLUG.fullmatch(str(d['slug'])):
-        raise ValueError(f'{path}: invalid slug')
-    if not isinstance(d['date'], (date, datetime, str)):
-        raise ValueError(f'{path}: invalid date')
-    if d['status'] not in ('review', 'published'):
-        raise ValueError(f'{path}: status must be review or published')
-
-    if not isinstance(d['categories'], list) or len(d['categories']) != 1 or d['categories'][0] not in CATEGORIES:
-        raise ValueError(f'{path}: categories must be one of {sorted(CATEGORIES)}')
-    if not isinstance(d['tags'], list):
-        raise ValueError(f'{path}: tags must be a list')
-
-    if not isinstance(d.get('featured', False), bool):
-        raise ValueError(f'{path}: featured must be boolean')
-    order = d.get('featured_order', 9999)
-    if isinstance(order, bool) or not isinstance(order, int) or order < 1:
-        raise ValueError(f'{path}: invalid featured_order')
-
-    image = str(d['featured_image'])
-    if not image.startswith('assets/covers/') or '..' in image or not image.endswith(('.png', '.jpg', '.jpeg', '.webp', '.svg')):
-        raise ValueError(f'{path}: invalid featured_image path')
-    if not (root / 'shared/assets/covers' / image.removeprefix('assets/covers/')).is_file():
-        raise ValueError(f'{path}: featured_image does not exist: {image}')
-    return d
+    catalog = EditorialCatalog(ROOT if root is None else root, locale)
+    article = Article.read(path)
+    catalog.validateArticle(article)
+    return article.metadata
 
 
 def validate():

@@ -1,10 +1,12 @@
 """Derive all magazine home content and topic listings from translated Blog posts."""
 from __future__ import annotations
 from pathlib import Path
+from html import escape
 import json
 from jinja2 import Environment,FileSystemLoader,select_autoescape
 from check_content import LANGS,validate
-from ArticleCatalog import ArticleCatalog, PublicationStatus
+from nuwa_cms import PublicationStatus
+from EditorialCatalog import EditorialCatalog
 ROOT=Path(__file__).resolve().parents[1]
 LOCALES=LANGS
 MESSAGES={
@@ -14,10 +16,7 @@ MESSAGES={
 }
 def read_posts(locale):
     posts = []
-    for article in ArticleCatalog(ROOT).readArticles(locale):
-        if not article.isVisible:
-            continue
-
+    for article in EditorialCatalog(ROOT, locale).visibleArticles():
         data = article.metadata
         day = article.publishedDate.isoformat()
         category = data['categories'][0]
@@ -49,7 +48,6 @@ def render_category_pages(locale,posts):
         entries=[p for p in posts if p['category']==category]
         lines=['---',f'title: {msg[key]}','---','',f'# {msg[key]}','',msg['index'],'']
         if category=='Toolkit':
-            from html import escape
             resources=json.loads((ROOT/'templates'/'toolkit_resources.json').read_text(encoding='utf-8'))[locale]
             columns=resources['columns']
             lines += [
