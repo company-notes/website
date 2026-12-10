@@ -1,14 +1,13 @@
 """Ensure SEO enrichment cannot reflow or replace page content."""
-import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from seo_postprocess import HEAD, update_head
+from tests import ROOT
+from seo_postprocess import HEAD, SEOPostprocessor
 
 
-class SEOHeadOnlyTests(unittest.TestCase):
-    def test_head_metadata_keeps_visible_body_unchanged_and_language_targets_correct(self):
+class SEOHeadOnlyTest(unittest.TestCase):
+    def testHeadMetadataKeepsVisibleBodyUnchangedAndLanguageTargetsCorrect(self):
         canonical = "https://company-notes.com/zh-hans/"
         raw = (
             '<!doctype html>\n<html lang="zh" class="no-js"><head>'
@@ -21,7 +20,7 @@ class SEOHeadOnlyTests(unittest.TestCase):
             '<body><main><h1>Text unchanged</h1><p>Visible content.</p></main></body></html>'
         )
         pages = {(locale, ''): Path(locale) for locale in ('zh-hant', 'en', 'zh-hans')}
-        output = update_head(raw, locale='zh-hans', route='', pages=pages)
+        output = SEOPostprocessor(ROOT).updateHead(raw, locale='zh-hans', route='', pages=pages)
         self.assertEqual(output.split('<body', 1)[1], raw.split('<body', 1)[1])
         self.assertIn('<html lang="zh-Hans"', output)
         head = HEAD.search(output).group(2)

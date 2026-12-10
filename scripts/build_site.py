@@ -11,11 +11,11 @@ from urllib.parse import urlparse
 import yaml
 
 from check_content import validate
-from render_home import render_homepages
+from render_home import HomeRenderer
 from nuwa_cms import BuildDirectory, Renderer, RSSFeed, SiteBuilder
 from SiteConfig import SiteConfig
 from SiteFeeds import SiteFeeds
-from seo_postprocess import finalize
+from seo_postprocess import SEOPostprocessor
 
 
 class CompanyNotesRenderer(Renderer):
@@ -88,7 +88,7 @@ class CompanyNotesRenderer(Renderer):
 
     def prepare(self):
         self.validateSources()
-        render_homepages()
+        HomeRenderer(self.root).render()
 
         self.prepareAssets()
 
@@ -97,7 +97,7 @@ class CompanyNotesRenderer(Renderer):
             self._buildLocale(locale, output.directory)
 
     def publishMetadata(self, output):
-        finalize(output.directory)
+        SEOPostprocessor(self.root).finalize(output.directory)
         SiteFeeds(self.config, self.root).write(output.directory)
 
 
