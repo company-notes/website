@@ -31,9 +31,9 @@ class CompanyNotesRenderer(Renderer):
                 BuildDirectory(self.root / 'content' / locale).copyAssets(
                     source / subdir, Path(subdir))
 
-
     def validateSources(self):
         validate()
+
         for locale in self.config.locales:
             for path in self.config.navPaths:
                 if not (self.root / 'content' / locale / path).is_file():
@@ -59,6 +59,7 @@ class CompanyNotesRenderer(Renderer):
         config['extra'].setdefault('social', []).append({
             'icon': 'fontawesome/solid/rss', 'link': feedPath, 'name': locale.rssLabel
         })
+
         return config
 
     def _buildLocale(self, locale, site):
@@ -88,6 +89,7 @@ class CompanyNotesRenderer(Renderer):
     def prepare(self):
         self.validateSources()
         render_homepages()
+
         self.prepareAssets()
 
     def render(self, output):
