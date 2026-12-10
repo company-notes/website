@@ -2,6 +2,8 @@
 import json
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -22,6 +24,24 @@ class EditorialTest(unittest.TestCase):
         shutil.copy2(SOURCE / 'mkdocs.yml', cls.root / 'mkdocs.yml')
         cls.addClassCleanup(cls.workspace.cleanup)
         cls.renderer = HomeRenderer(cls.root)
+    def testPrepareLocalPreview(self):
+        """An editor prepares generated content and assets without publishing a site."""
+        with tempfile.TemporaryDirectory(prefix='company-notes-prepare-') as directory:
+            root = Path(directory)
+            for item in ('content', 'shared', 'templates', 'scripts'):
+                shutil.copytree(SOURCE / item, root / item)
+            shutil.copy2(SOURCE / 'mkdocs.yml', root / 'mkdocs.yml')
+
+            result = subprocess.run([sys.executable, 'scripts/build_site.py', '--prepare-only'],
+                                    cwd=root, capture_output=True, text=True, timeout=120)
+
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertFalse((root / 'site').exists(), 'Preparing local preview must not publish a site')
+            self.assertTrue((root / 'content/en/stylesheets/site.css').is_file(),
+                            'A local preview must contain the shared stylesheet')
+            self.assertIn('id="guides"', (root / 'content/en/index.md').read_text(encoding='utf-8'),
+                          'A local preview must generate the editorial homepage')
+
     def testHomepageUsesCurrentBlogMetadata(self):
         # Never fix the article count or featured slugs: new posts should not break CI.
         ContentValidation(self.root).validate()
