@@ -15,6 +15,7 @@ from tests import ROOT as SOURCE
 from check_content import ContentValidation, meta
 from render_home import HomeRenderer, HomePostIndex
 
+
 class EditorialTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -24,6 +25,7 @@ class EditorialTest(unittest.TestCase):
         shutil.copy2(SOURCE / 'mkdocs.yml', cls.root / 'mkdocs.yml')
         cls.addClassCleanup(cls.workspace.cleanup)
         cls.renderer = HomeRenderer(cls.root)
+
     def testPrepareLocalPreview(self):
         """An editor prepares generated content and assets without publishing a site."""
         with tempfile.TemporaryDirectory(prefix='company-notes-prepare-') as directory:
@@ -46,6 +48,7 @@ class EditorialTest(unittest.TestCase):
         # Never fix the article count or featured slugs: new posts should not break CI.
         ContentValidation(self.root).validate()
         self.renderer.render()
+
         items = self.renderer.readPosts('zh-hant')
         sourcePosts = (self.root / 'content/zh-hant/blog/posts').rglob('*.md')
         expectedCount = sum(not meta(p).get('draft', False) for p in sourcePosts)
@@ -101,6 +104,7 @@ class EditorialTest(unittest.TestCase):
 
     def testToolkitIncludesImportBotAndGitHubInAllLanguages(self):
         self.renderer.render()
+
         resources = json.loads(
             (self.root / 'templates/toolkit_resources.json').read_text(encoding='utf-8'))
         botURL = 'https://x.ai/bot/LvdHazZLidr0S3JJAdr8e'
@@ -262,6 +266,7 @@ class EditorialTest(unittest.TestCase):
                    'featured_image':'assets/covers/integrations.svg','status':'published'}
                 path.write_text('---\n'+yaml.safe_dump(metadata)+'---\n\n# Test article\n\nBody.\n')
                 paths.append(path)
+
             self.renderer.render()
             featuredSlugs = [p['slug'] for p in HomePostIndex(self.renderer.readPosts('en')).featured]
             self.assertIn('new-tool', featuredSlugs,
@@ -274,4 +279,6 @@ class EditorialTest(unittest.TestCase):
                 "A withdrawn draft must not appear on the homepage")
         finally:
             for path in paths:path.unlink(missing_ok=True)
+
+
 if __name__=='__main__':unittest.main()

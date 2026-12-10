@@ -90,6 +90,7 @@ class CompanyNotesRenderer(Renderer):
 
     def prepare(self):
         self._validateNavigation()
+
         HomeRenderer(self.root).render()
 
         self.prepareAssets()

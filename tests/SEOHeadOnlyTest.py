@@ -21,11 +21,13 @@ class SEOHeadOnlyTest(unittest.TestCase):
         )
         pages = {(locale, ''): Path(locale) for locale in ('zh-hant', 'en', 'zh-hans')}
         output = SEOPostprocessor(ROOT).updateHead(raw, locale='zh-hans', route='', pages=pages)
+
         self.assertEqual(output.split('<body', 1)[1], raw.split('<body', 1)[1],
             "SEO processing must preserve the visible body byte for byte")
         self.assertIn('<html lang="zh-Hans"', output,
             "The Simplified Chinese page must use the correct HTML language")
         head = HEAD.search(output).group(2)
+
         self.assertEqual(head.count('rel="alternate"'), 4,
             "Exactly four alternate links must be emitted")
         self.assertIn('href="https://company-notes.com/en/"', head,
