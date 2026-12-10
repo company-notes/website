@@ -100,6 +100,7 @@ class HomeRenderer:
 
         env=Environment(loader=FileSystemLoader(str(self.root/'templates')),autoescape=select_autoescape(default=True))
         template=env.get_template('home.html.j2')
+
         copy=json.loads((self.root/'templates/homepages.json').read_text(encoding='utf-8'))
         guideSlugs=json.loads((self.root/'templates/home_guides.json').read_text(encoding='utf-8'))
         if not isinstance(guideSlugs,list) or len(guideSlugs)!=3 or len(set(guideSlugs))!=3:
@@ -124,6 +125,7 @@ class HomeRenderer:
             content=template.render(**params,featured=lead,rail=rail,guides=guides,posts=posts[:6],carousel_items=carousel)
             (self.root/'content'/locale/'index.md').write_text(content.rstrip()+'\n',encoding='utf-8')
             self._renderCategoryPages(locale, index)
+
             print(f'{locale}: {len(posts)} published/review posts, {len(feat)} featured')
 
 

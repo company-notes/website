@@ -145,6 +145,7 @@ class SEOPostprocessor:
         if not match:
             raise ValueError(f'No HTML head for {locale}/{route}')
         oldHead = match.group(2)
+
         canonical = self.readHeadTag(CANONICAL, oldHead)
         expectedUrl = self.siteRoot + self.localePath(locale, route)
         if canonical != expectedUrl:
@@ -240,9 +241,11 @@ class SEOPostprocessor:
         if len(pages) < 20:
             raise ValueError('Site unexpectedly contains too few HTML pages')
         self.renderCards(site)
+
         for (locale, route), path in pages.items():
             old = path.read_text(encoding='utf-8')
             path.write_text(self.updateHead(old, locale=locale, route=route, pages=pages), encoding='utf-8')
+
         self.updateSitemaps(site, pages)
 
         print(f'SEO metadata verified and updated on {len(pages)} content pages across 3 locales.')
