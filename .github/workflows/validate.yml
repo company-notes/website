@@ -38,7 +38,7 @@ jobs:
         with:
           cmsRevision: ${{ inputs.cmsRevision }}
       - name: Test editorial metadata and home article placement
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest tests.EditorialTest tests.SEOHeadOnlyTest -v
       - name: Test RSS editorial publication and revisions
         run: python -m unittest tests.RSSFeedTest -v
       - name: Test locale routing on pages and article deep links

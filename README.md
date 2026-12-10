@@ -55,7 +55,7 @@ Old links to /playbooks/organization/ and /playbooks/daily-operations/ are retai
 
 Install dependencies with pip install -r requirements.txt, then run:
 
-    python -m unittest discover -s tests -v
+    python -m unittest tests.EditorialTest tests.SEOHeadOnlyTest -v
     python scripts/build_site.py
 
 Push to main: GitHub Actions validates three locales and automatically deploys to GitHub Pages, using the configured company-notes.com custom domain. Traditional Chinese is at /, English at /en/, and Simplified Chinese at /zh-hans/. Translation files are authored separately rather than automatically machine-translated during site building.
