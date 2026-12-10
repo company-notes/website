@@ -11,6 +11,7 @@ class EditorialTests(unittest.TestCase):
         cls.workspace=tempfile.TemporaryDirectory(prefix='company-notes-tests-')
         cls.root=Path(cls.workspace.name)
         for item in ('content','shared','templates'):shutil.copytree(SOURCE/item,cls.root/item)
+        shutil.copy2(SOURCE / 'mkdocs.yml', cls.root / 'mkdocs.yml')
         cls.old_a=check_content.ROOT;cls.old_b=render_home.ROOT
         check_content.ROOT=cls.root;render_home.ROOT=cls.root
     @classmethod
