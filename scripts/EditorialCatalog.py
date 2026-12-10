@@ -25,12 +25,6 @@ class EditorialCatalog(ArticleCatalog):
         if not isinstance(data['tags'], list):
             raise ValueError(f'{path}: tags must be a list')
 
-        if not isinstance(data.get('featured', False), bool):
-            raise ValueError(f'{path}: featured must be boolean')
-        order = data.get('featured_order', 9999)
-        if isinstance(order, bool) or not isinstance(order, int) or order < 1:
-            raise ValueError(f'{path}: invalid featured_order')
-
         image = str(data['featured_image'])
         if not image.startswith('assets/covers/') or '..' in image or not image.endswith(('.png', '.jpg', '.jpeg', '.webp', '.svg')):
             raise ValueError(f'{path}: invalid featured_image path')

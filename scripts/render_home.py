@@ -5,7 +5,7 @@ from html import escape
 import json
 from jinja2 import Environment,FileSystemLoader,select_autoescape
 from check_content import LANGS,validate
-from nuwa_cms import PublicationStatus
+from nuwa_cms import ArticleIndex, PublicationStatus
 from EditorialCatalog import EditorialCatalog
 ROOT=Path(__file__).resolve().parents[1]
 LOCALES=LANGS
@@ -14,38 +14,47 @@ MESSAGES={
 'en':{'review':'AI draft · Review pending','field':'Field notes','playbooks':'Playbooks','toolkit':'Toolkit','empty':'More articles coming','index':'Articles are grouped automatically from Blog categories. Drafts marked for review have not been verified.'},
 'zh-hans':{'review':'AI 初稿 · 待人工审核','field':'实战日志','playbooks':'方法论','toolkit':'工具箱','empty':'文章整理中','index':'文章根据 Blog 分类自动整理；待审核内容尚未经人工验证。'}
 }
+class HomePostIndex(ArticleIndex):
+    def __init__(self, posts):
+        super().__init__(posts, articleOf=lambda post: post['sourceArticle'])
+
+
 def read_posts(locale):
     posts = []
-    for article in EditorialCatalog(ROOT, locale).visibleArticles():
+    catalog = EditorialCatalog(ROOT, locale)
+
+    for article in ArticleIndex(catalog.readArticles()).recent:
         data = article.metadata
         day = article.publishedDate.isoformat()
-        category = data['categories'][0]
+        category = article.categories[0]
         categoryLabel = {
             'Field Notes': MESSAGES[locale]['field'],
             'Playbooks': MESSAGES[locale]['playbooks'],
             'Toolkit': MESSAGES[locale]['toolkit']
         }[category]
         posts.append(dict(
-            title=str(data['title']), date_iso=day, date_display=day.replace('-', '.'),
+            sourceArticle=article, title=str(data['title']), date_iso=day, date_display=day.replace('-', '.'),
             href=article.route, image=data['featured_image'],
             image_alt=data.get('featured_image_alt', data['title']),
             excerpt=str(data['description']).strip(), category=category,
-            category_label=categoryLabel, featured=data.get('featured', False),
-            featured_order=data.get('featured_order', 9999),
+            category_label=categoryLabel, featured=article.isFeatured,
+            featured_order=article.featuredOrder,
             review=article.status == PublicationStatus.REVIEW, slug=data['slug']
         ))
-
-    posts.sort(key=lambda post: (post['date_iso'], post['slug']), reverse=True)
 
     return posts
 
 
 def featured_posts(posts):
-    return sorted((p for p in posts if p['featured']),key=lambda p:(p['featured_order'],-int(p['date_iso'].replace('-','')),p['slug']))
+    return HomePostIndex(posts).featured
+
+
 def render_category_pages(locale,posts):
     msg=MESSAGES[locale];root=ROOT/'content'/locale
+
     for category,dest,key in [('Playbooks','playbooks/index.md','playbooks'),('Toolkit','toolkit/index.md','toolkit')]:
-        entries=[p for p in posts if p['category']==category]
+        entries = HomePostIndex(posts).inCategory(category)
+
         lines=['---',f'title: {msg[key]}','---','',f'# {msg[key]}','',msg['index'],'']
         if category=='Toolkit':
             resources=json.loads((ROOT/'templates'/'toolkit_resources.json').read_text(encoding='utf-8'))[locale]
