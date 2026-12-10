@@ -8,7 +8,6 @@ from EditorialCatalog import EditorialCatalog
 from SiteConfig import SiteConfig
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGS = tuple(SiteConfig(ROOT).locales)
 
 meta = MarkdownDocument.readMetadata
 
@@ -59,13 +58,9 @@ class ContentValidation:
         print(f'Validated {len(sourceArticles)} posts across {len(self.locales)} languages.')
 
 
-def validate():
-    ContentValidation(ROOT).validate()
-
-
 if __name__ == '__main__':
     try:
-        validate()
+        ContentValidation(ROOT).validate()
     except ValueError as error:
         print(error, file=sys.stderr)
         sys.exit(1)
