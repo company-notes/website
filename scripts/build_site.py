@@ -12,17 +12,16 @@ import yaml
 
 from check_content import validate
 from render_home import render_homepages
-from nuwa_cms import BuildDirectory, RSSFeed
+from nuwa_cms import BuildDirectory, Renderer, RSSFeed, SiteBuilder
 from SiteConfig import SiteConfig
 from SiteFeeds import SiteFeeds
 from seo_postprocess import finalize
 
 
-class SiteBuilder:
+class CompanyNotesRenderer(Renderer):
     def __init__(self, root):
         self.root = root
         self.config = SiteConfig(root)
-        self.site = root / 'site'
 
     def prepareAssets(self):
         source = self.root / 'shared'
@@ -42,13 +41,13 @@ class SiteBuilder:
 
         print('All locale trees passed basic checks.')
 
-    def _localeBuildConfig(self, locale):
+    def _localeBuildConfig(self, locale, site):
         config = copy.deepcopy(self.config.base)
         config.update({
             'site_url': self.config.localizedURL(locale),
             'site_description': locale.description,
             'docs_dir': f'content/{locale.key}',
-            'site_dir': str(self.site / locale.prefix),
+            'site_dir': str(site / locale.prefix),
             'edit_uri': f'edit/main/content/{locale.key}/',
             'nav': [{label: path} for label, path in zip(locale.nav, self.config.navPaths)]
         })
@@ -62,8 +61,8 @@ class SiteBuilder:
         })
         return config
 
-    def _buildLocale(self, locale):
-        config = self._localeBuildConfig(locale)
+    def _buildLocale(self, locale, site):
+        config = self._localeBuildConfig(locale, site)
         configPath = self.root / f'.mkdocs.{locale.key}.generated.yml'
         configPath.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False),
                              encoding='utf-8')
@@ -75,31 +74,29 @@ class SiteBuilder:
         finally:
             configPath.unlink(missing_ok=True)
 
-    def _writeHostingFiles(self):
+    def writeHostingFiles(self, output):
+        site = output.directory
         domain = urlparse(self.config.siteURL).hostname
-        (self.site / 'CNAME').write_text(domain + '\n', encoding='utf-8')
-        (self.site / '.nojekyll').write_text('', encoding='utf-8')
+        (site / 'CNAME').write_text(domain + '\n', encoding='utf-8')
+        (site / '.nojekyll').write_text('', encoding='utf-8')
 
         sitemaps = ''.join(f'Sitemap: {self.config.localizedURL(locale)}sitemap.xml\n'
                            for locale in self.config.locales.values())
-        (self.site / 'robots.txt').write_text('User-agent: *\nAllow: /\n' + sitemaps,
+        (site / 'robots.txt').write_text('User-agent: *\nAllow: /\n' + sitemaps,
                                              encoding='utf-8')
 
-    def build(self):
+    def prepare(self):
         self.validateSources()
         render_homepages()
         self.prepareAssets()
 
-        BuildDirectory(self.site).reset()
-
+    def render(self, output):
         for locale in self.config.locales.values():
-            self._buildLocale(locale)
+            self._buildLocale(locale, output.directory)
 
-        finalize(self.site)
-        SiteFeeds(self.config, self.root).write(self.site)
-        self._writeHostingFiles()
-
-        print('Done: three localized sites and RSS feeds.')
+    def publishMetadata(self, output):
+        finalize(output.directory)
+        SiteFeeds(self.config, self.root).write(output.directory)
 
 
 if __name__ == '__main__':
@@ -109,13 +106,15 @@ if __name__ == '__main__':
     parser.add_argument('--validate-only', action='store_true', dest='validateOnly',
                         help='Check all locale source trees without building')
     args = parser.parse_args()
-    builder = SiteBuilder(Path(__file__).resolve().parents[1])
+    root = Path(__file__).resolve().parents[1]
+    renderer = CompanyNotesRenderer(root)
 
     if args.validateOnly:
-        builder.validateSources()
+        renderer.validateSources()
     elif args.prepareOnly:
         render_homepages()
-        builder.prepareAssets()
+        renderer.prepareAssets()
         print('Assets prepared. Run: python -m mkdocs serve')
     else:
-        builder.build()
+        SiteBuilder(root / 'site', renderer).build()
+        print('Done: three localized sites and RSS feeds.')
