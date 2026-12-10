@@ -1,0 +1,64 @@
+name: Validate Company Notes
+on:
+  workflow_call:
+    inputs:
+      sourceRef:
+        type: string
+        required: true
+        description: Company Notes source revision
+      cmsRevision:
+        type: string
+        required: false
+        default: ''
+        description: Optional exact CMS candidate
+      publish:
+        type: boolean
+        default: false
+        description: Upload the Pages artifact only for the normal publishing workflow
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          repository: company-notes/website
+          ref: ${{ inputs.sourceRef }}
+          persist-credentials: false
+          fetch-depth: 0  # true per-file lastmod, never a build timestamp
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        uses: nuwainfo/nuwa-cms/.github/actions/install-consumer@15752feeb3724801fd7083a3ca530116131469160622fe4bbb545565fbbcf24a
+        with:
+          cmsRevision: ${{ inputs.cmsRevision }}
+      - name: Test editorial metadata and home article placement
+        run: python -m unittest discover -s tests -v
+      - name: Test RSS editorial publication and revisions
+        run: python -m unittest tests.RSSFeedTest -v
+      - name: Test locale routing on pages and article deep links
+        run: node tests/test_locale_redirect.cjs
+      - name: Test interactive radar comparisons
+        run: node tests/test_radar.cjs
+      - name: Build site (3 languages)
+        run: python scripts/build_site.py
+      - name: Test reader subscription in real Chrome
+        run: python -m unittest tests.CoreFlowTest -v
+      - name: Verify generated pages
+        run: |
+          test -f site/index.html
+          test -f site/en/index.html
+          test -f site/zh-hans/index.html
+          test -f site/CNAME
+      - name: Re-audit generated SEO metadata and sitemaps
+        run: python scripts/check_seo.py
+      - name: Upload Pages artifact
+        if: inputs.publish && github.repository == 'company-notes/website' && github.ref == 'refs/heads/main' && inputs.cmsRevision == ''
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
