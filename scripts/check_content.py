@@ -24,6 +24,7 @@ class ContentValidation:
 
     def _localeArticles(self, locale):
         catalog = EditorialCatalog(self.root, locale)
+
         return {article.path.relative_to(catalog.directory).as_posix(): article
                 for article in catalog.readArticles()}
 
