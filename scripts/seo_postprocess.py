@@ -155,12 +155,14 @@ def update_head(html: str, *, locale: str, route: str, pages: dict[tuple[str, st
     cover = CATEGORIES.get(category, 'company-notes')
     availableLocales = {key for key in LOCALES if (key, route) in pages}
     alternatives = [] if is_review else PAGE_SEO.alternateLinks(route, availableLocales, 'zh-hant')
+
     image = SITE_ROOT + '/assets/social/' + cover + '.png'
     lang_value = LOCALES[locale][1]
     og_title = info.get('title') if info else title.removesuffix(' - Company Notes')
     tags = PAGE_SEO.socialTags(title=og_title, description=desc, canonical=canonical,
                               image=image, ogLocale=LOCALES[locale][2],
                               imageWidth=1200, imageHeight=630, imageType='image/png')
+
     if info and not is_review:
         data = {
             '@type': 'BlogPosting', 'headline': info['title'], 'description': desc,
