@@ -8,13 +8,14 @@ selector. Leave the page body byte-for-byte unchanged.
 from __future__ import annotations
 
 from datetime import date
-from html import escape, unescape
+from html import unescape
 from pathlib import Path
 import json
 import re
 import subprocess
 import sys
-import xml.etree.ElementTree as ET
+
+from nuwa_cms import PageSEO, Sitemap
 
 from check_content import meta
 from SiteConfig import SiteConfig
@@ -22,6 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_CONFIG = SiteConfig(ROOT)
+PAGE_SEO = PageSEO(SITE_CONFIG)
 SITE_ROOT = SITE_CONFIG.siteURL.rstrip('/')
 LOCALES = {key: (locale.prefix, locale.language, locale.ogLocale)
            for key, locale in SITE_CONFIG.locales.items()}
@@ -40,8 +42,7 @@ CANONICAL = re.compile(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)',
 
 
 def locale_path(locale: str, route: str) -> str:
-    prefix = LOCALES[locale][0]
-    return '/' + (prefix + '/' if prefix else '') + route
+    return SITE_CONFIG.locales[locale].path + route
 
 
 def page_source(locale: str, route: str) -> Path | None:
@@ -152,34 +153,16 @@ def update_head(html: str, *, locale: str, route: str, pages: dict[tuple[str, st
     is_review = bool(info and info.get('status') == 'review')
     category = (info.get('categories') or [''])[0] if info else ''
     cover = CATEGORIES.get(category, 'company-notes')
-    if is_review:
-        # No hreflang declarations for deliberately unindexed articles.
-        alternatives = []
-    else:
-        alternatives = [
-            f'<link rel="alternate" hreflang="{lang}" href="{escape(SITE_ROOT + locale_path(loc, route), quote=True)}">'
-            for loc, (_, lang, _) in LOCALES.items() if (loc, route) in pages
-        ]
-        if ('zh-hant', route) in pages:
-            alternatives.append('<link rel="alternate" hreflang="x-default" href="'
-                                + escape(SITE_ROOT + locale_path('zh-hant', route), quote=True) + '">')
+    availableLocales = {key for key in LOCALES if (key, route) in pages}
+    alternatives = [] if is_review else PAGE_SEO.alternateLinks(route, availableLocales, 'zh-hant')
+
     image = SITE_ROOT + '/assets/social/' + cover + '.png'
     lang_value = LOCALES[locale][1]
     og_title = info.get('title') if info else title.removesuffix(' - Company Notes')
-    tags = [
-        f'<meta property="og:title" content="{escape(str(og_title), quote=True)}">',
-        f'<meta property="og:description" content="{escape(desc, quote=True)}">',
-        f'<meta property="og:url" content="{escape(canonical, quote=True)}">',
-        f'<meta property="og:image" content="{escape(image, quote=True)}">',
-        '<meta property="og:image:width" content="1200">',
-        '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:type" content="image/png">',
-        f'<meta property="og:locale" content="{LOCALES[locale][2]}">',
-        '<meta name="twitter:card" content="summary_large_image">',
-        f'<meta name="twitter:title" content="{escape(str(og_title), quote=True)}">',
-        f'<meta name="twitter:description" content="{escape(desc, quote=True)}">',
-        f'<meta name="twitter:image" content="{escape(image, quote=True)}">',
-    ]
+    tags = PAGE_SEO.socialTags(title=og_title, description=desc, canonical=canonical,
+                              image=image, ogLocale=LOCALES[locale][2],
+                              imageWidth=1200, imageHeight=630, imageType='image/png')
+
     if info and not is_review:
         data = {
             '@type': 'BlogPosting', 'headline': info['title'], 'description': desc,
@@ -227,38 +210,25 @@ def update_head(html: str, *, locale: str, route: str, pages: dict[tuple[str, st
 
 
 def update_sitemaps(site: Path, pages: dict[tuple[str, str], Path]) -> None:
-    ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
-    ET.register_namespace('', ns)
     for locale, (prefix, _, _) in LOCALES.items():
-        path = site / prefix / 'sitemap.xml'
-        tree = ET.parse(path)
-        root = tree.getroot()
-        for entry in list(root):
-            url = entry.find(f'{{{ns}}}loc')
-            if url is None or not url.text:
+        knownPages = {}
+        excludedURLs = set()
+
+        for (key, route), page in pages.items():
+            if key != locale:
                 continue
-            expected_prefix = SITE_ROOT + locale_path(locale, '')
-            if not url.text.startswith(expected_prefix):
-                raise ValueError(f'Unexpected sitemap URL: {url.text}')
-            route = url.text[len(expected_prefix):]
-            page = pages.get((locale, route))
-            if page is None:
-                raise ValueError(f'Unresolvable sitemap entry: {url.text}')
+
+            url = PAGE_SEO.pageURL(SITE_CONFIG.locales[key], route)
             head = HEAD.search(page.read_text(encoding='utf-8')).group(2)
             if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', head, re.I):
-                root.remove(entry)
+                excludedURLs.add(url)
+                knownPages[url] = None
                 continue
-            source = page_source(locale, route)
-            date_str = last_mod(source) if source else None
-            lastmod = entry.find(f'{{{ns}}}lastmod')
-            if date_str:
-                if lastmod is None:
-                    lastmod = ET.SubElement(entry, f'{{{ns}}}lastmod')
-                lastmod.text = date_str
-            elif lastmod is not None:
-                # A build date is not a content modification date.
-                entry.remove(lastmod)
-        tree.write(path, encoding='utf-8', xml_declaration=True)
+
+            source = page_source(key, route)
+            knownPages[url] = last_mod(source) if source else None
+
+        Sitemap.reconcile(site / prefix / 'sitemap.xml', knownPages, excludedURLs)
 
 
 def finalize(site: Path) -> None:
