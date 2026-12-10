@@ -37,18 +37,14 @@ jobs:
         uses: nuwainfo/nuwa-cms/.github/actions/install-consumer@15752feeb3724801fd7083a3ca530116131469160622fe4bbb545565fbbcf24a
         with:
           cmsRevision: ${{ inputs.cmsRevision }}
-      - name: Test editorial metadata and home article placement
-        run: python -m unittest tests.EditorialTest tests.SEOHeadOnlyTest -v
-      - name: Test RSS editorial publication and revisions
-        run: python -m unittest tests.RSSFeedTest -v
       - name: Test locale routing on pages and article deep links
         run: node tests/test_locale_redirect.cjs
       - name: Test interactive radar comparisons
         run: node tests/test_radar.cjs
       - name: Build site (3 languages)
         run: python scripts/build_site.py
-      - name: Test reader subscription in real Chrome
-        run: python -m unittest tests.CoreFlowTest -v
+      - name: Run every Python acceptance test including real Chrome
+        run: python -m unittest discover -s tests -t . -p '*Test.py' -v
       - name: Verify generated pages
         run: |
           test -f site/index.html

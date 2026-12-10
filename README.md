@@ -55,7 +55,8 @@ Old links to /playbooks/organization/ and /playbooks/daily-operations/ are retai
 
 Install dependencies with pip install -r requirements.txt, then run:
 
-    python -m unittest tests.EditorialTest tests.SEOHeadOnlyTest -v
+    python scripts/build_site.py
+    python -m unittest discover -s tests -t . -p '*Test.py' -v
     python scripts/build_site.py
 
 Push to main: GitHub Actions validates three locales and automatically deploys to GitHub Pages, using the configured company-notes.com custom domain. Traditional Chinese is at /, English at /en/, and Simplified Chinese at /zh-hans/. Translation files are authored separately rather than automatically machine-translated during site building.
@@ -90,9 +91,7 @@ use the same CMS package with their own article policy and renderer.
 For the RSS-focused tests, install the test-only requirements and run:
 
     python -m pip install -r requirements.txt -r REQUIREMENTS_TEST.txt
-    python -m unittest tests.RSSFeedTest -v
     python scripts/build_site.py
-    python -m unittest tests.CoreFlowTest -v
 
 The core flow uses Chrome through Selenium against a local HTTP server serving
 actual built pages at desktop and mobile widths, including both subscription entry

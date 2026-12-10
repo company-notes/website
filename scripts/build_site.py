@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 
 import yaml
 
-from check_content import validate
+from check_content import ContentValidation
 from render_home import HomeRenderer
 from nuwa_cms import BuildDirectory, Renderer, RSSFeed, SiteBuilder
 from SiteConfig import SiteConfig
@@ -31,15 +31,17 @@ class CompanyNotesRenderer(Renderer):
                 BuildDirectory(self.root / 'content' / locale).copyAssets(
                     source / subdir, Path(subdir))
 
-    def validateSources(self):
-        validate()
-
+    def _validateNavigation(self):
         for locale in self.config.locales:
             for path in self.config.navPaths:
                 if not (self.root / 'content' / locale / path).is_file():
                     raise ValueError(f'Missing {locale}/{path}')
 
         print('All locale trees passed basic checks.')
+
+    def validateSources(self):
+        ContentValidation(self.root).validate()
+        self._validateNavigation()
 
     def _localeBuildConfig(self, locale, site):
         config = copy.deepcopy(self.config.base)
@@ -87,7 +89,7 @@ class CompanyNotesRenderer(Renderer):
                                              encoding='utf-8')
 
     def prepare(self):
-        self.validateSources()
+        self._validateNavigation()
         HomeRenderer(self.root).render()
 
         self.prepareAssets()
@@ -114,8 +116,7 @@ if __name__ == '__main__':
     if args.validateOnly:
         renderer.validateSources()
     elif args.prepareOnly:
-        render_homepages()
-        renderer.prepareAssets()
+        renderer.prepare()
         print('Assets prepared. Run: python -m mkdocs serve')
     else:
         SiteBuilder(root / 'site', renderer).build()
