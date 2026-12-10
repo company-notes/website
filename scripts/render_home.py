@@ -22,6 +22,7 @@ class HomePostIndex(ArticleIndex):
 def read_posts(locale):
     posts = []
     catalog = EditorialCatalog(ROOT, locale)
+
     for article in ArticleIndex(catalog.readArticles()).recent:
         data = article.metadata
         day = article.publishedDate.isoformat()
@@ -47,10 +48,13 @@ def read_posts(locale):
 def featured_posts(posts):
     return HomePostIndex(posts).featured
 
+
 def render_category_pages(locale,posts):
     msg=MESSAGES[locale];root=ROOT/'content'/locale
+
     for category,dest,key in [('Playbooks','playbooks/index.md','playbooks'),('Toolkit','toolkit/index.md','toolkit')]:
         entries = HomePostIndex(posts).inCategory(category)
+
         lines=['---',f'title: {msg[key]}','---','',f'# {msg[key]}','',msg['index'],'']
         if category=='Toolkit':
             resources=json.loads((ROOT/'templates'/'toolkit_resources.json').read_text(encoding='utf-8'))[locale]
