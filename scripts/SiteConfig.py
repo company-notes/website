@@ -16,6 +16,7 @@ class LocaleConfig(CMSLocaleConfig):
     ogLocale: str
     rssLabel: str
 
+
 class SiteConfig(CMSSiteConfig):
     def __init__(self, root: Path):
         self.base = yaml.safe_load((root / 'mkdocs.yml').read_text(encoding='utf-8'))
@@ -26,6 +27,7 @@ class SiteConfig(CMSSiteConfig):
         if any(len(item) != 1 for item in navigation):
             raise ValueError('Each top-level navigation item must have one label and route')
         self.navPaths = tuple(next(iter(item.values())) for item in navigation)
+
         defaultLocale = self.base['extra']['locale']
         localeData[defaultLocale].update({
             'nav': [next(iter(item)) for item in navigation],
@@ -46,5 +48,6 @@ class SiteConfig(CMSSiteConfig):
             ))
 
         super().__init__(self.base['site_name'], self.base['site_url'], locales)
+
         if set(self.locales) != set(localeData):
             raise ValueError('Locale settings must match MkDocs language links')
