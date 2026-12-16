@@ -23,7 +23,7 @@ In the age of AI, productivity has exploded, but it has also created a lot of pr
 
 One moment I'm working on documents, the next I'm working on a project, then I'm writing code. I might have three or four AI assistants working at the same time, each waiting for me to review its work when it's done. These are happy but painful days.
 
-I soon realized something. All these AI assistants wait for my review when they're done, right? The problem is that I can't switch my attention that freely. I might still be focused on a discussion about one project, working with that AI. Only after I hand that piece of work over to the AI can I switch to the next thing.
+I soon realized something. All these AI assistants wait for my review when they're done, right? The problem is that I can't switch my attention that freely. For example, I might still be discussing a project with an AI. I need to finish that round of discussion and hand the work over to it before I can turn my attention to the next task.
 
 <!-- more -->
 
@@ -53,6 +53,10 @@ But it makes me feel sufficiently bothered that I'm likely to respond.
 
 Respond to what? It keeps asking whether I've made progress on my most important task today, and why I haven't made progress. If I have, it can check again at the next checkpoint to see whether I'm following through. If I haven't, it can ask me to return to my original task, helping prevent me from getting distracted.
 
+![My AI assistant Xiaoqing asking about my actual work progress in a centered overlay](../../assets/posts/desktop-intervention/center-overlay.webp)
+
+*An actual reminder: my AI assistant Xiaoqing checks my progress at a checkpoint and prompts me to return to my original task. The background has been blurred to protect work information.*
+
 This is a little like the techniques used by focus tools such as Stay Focused, except that those programs tend to prevent you from repeatedly visiting YouTube or other websites, with relatively fixed rules. This AI assistant acts more like a supervisor. I've given it a tool to intervene in my work environment within the bounds I've authorized.
 
 ## Desktop Intervention: how do I use it?
@@ -76,27 +80,30 @@ It uses three Windows tools for different kinds of intervention: NegativeScreen 
 
 These capabilities can be combined. For example, start with a notification, follow with speech, and then, if appropriate, briefly turn the screen grayscale while displaying a text banner. The AI can call the MCP tool `listCapabilities` to discover available capabilities and parameters.
 
+![A stronger red full-screen overlay test](../../assets/posts/desktop-intervention/strong-overlay.webp)
+
+*A stronger intervention test: the red full-screen overlay makes the reminder more noticeable, with the emergency pause shortcut still visible at the bottom. The background has been blurred.*
+
 I want ongoing reminders, so each interruption has an explicit duration and leaves room to handle urgent work. The project's current maximum is 15 minutes for display color and audio/notification alerts, and 60 seconds for an overlay; mouse click-through is configurable for overlays. These are capabilities the AI can choose from. The timing and intensity are determined by the strategy I agree on with the AI.
 
 ### Install and connect MCP
 
-1. Download the Windows installer from [GitHub Releases](https://github.com/bear0330/desktop-intervention/releases). The release at the time of writing is [v0.3.0](https://github.com/bear0330/desktop-intervention/releases/tag/v0.3.0); you can download [desktop-intervention-setup.exe](https://github.com/bear0330/desktop-intervention/releases/download/v0.3.0/desktop-intervention-setup.exe) directly.
-2. Run the installer on your own Windows computer. It prepares the required tools and creates a background service that starts at user logon. The installer is currently unsigned, so verify that it comes from the project's official release.
-3. Give the project URL to an AI assistant that can operate the local computer and supports local MCP. Ask it to register the MCP server with the selected AI client according to the [project installation and usage documentation](https://github.com/bear0330/desktop-intervention/blob/v0.3.0/README.md).
+1. Download the Windows installer from [GitHub Releases](https://github.com/bear0330/desktop-intervention/releases). The version covered here is [v0.3.1](https://github.com/bear0330/desktop-intervention/releases/tag/v0.3.1); you can download [desktop-intervention-setup.exe](https://github.com/bear0330/desktop-intervention/releases/download/v0.3.1/desktop-intervention-setup.exe) directly.
+2. Run the installer and keep clicking Next with the default settings. It automatically prepares the required tools and starts the background service when you sign in to Windows. The installer is currently unsigned, so verify that you downloaded it from the project's official release.
+3. Give the project URL to an AI assistant that can operate your computer and supports local MCP (for example, compatible versions of desktop ChatGPT, Claude, Codex, Claude CLI [Claude Code], OpenMausBot or Rakazo). Ask it to read the [installation and usage documentation](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md) and connect MCP for you.
+
+AI assistants that support local HTTP MCP (such as [Rakazo](https://github.com/elie222/rakazo/blob/main/docs/self-host-integrations.md) when its runtime can directly reach the service on this Windows computer and local endpoints are permitted) can use the following connection details. The token is essentially the password for this tool.
+
+- MCP URL: `http://127.0.0.1:8765/mcp/`
+- Default token file: `%LOCALAPPDATA%\Programs\desktop-intervention\api-token.txt` (paste this into the Windows File Explorer address bar to open it)
 
 I would simply tell the AI:
 
-> Please read the installation and MCP documentation at https://github.com/bear0330/desktop-intervention. Connect the installed Desktop Intervention service to my current local AI assistant. Configure only the client I select. Confirm that you can call listCapabilities, and ask me for approval before performing a brief notification test.
+> Please read the installation and MCP documentation at https://github.com/bear0330/desktop-intervention and connect Desktop Intervention, which is already installed on my computer, to the AI client you're currently using. For local HTTP MCP, read api-token.txt yourself from the default path above (or the actual installation location), and set its token in the client's Bearer authentication configuration. Keep the credential in the appropriate local credential settings and out of the conversation and logs. Confirm that you can call listCapabilities, then perform a brief notification test with my approval.
 
-The installer starts the local HTTP service; the user chooses which MCP clients to register. For Claude Desktop, for example, you can run the executable from the installation directory:
+That's it! Let an AI assistant with local computer access handle the setup according to the documentation. As a regular user, you only need to approve access or follow on-screen instructions when required.
 
-```powershell
-& "$env:LOCALAPPDATA\Programs\desktop-intervention\desktop-intervention.exe" install --target claude-desktop
-```
-
-For local clients such as Claude Code, Codex, Grok Build, OpenMausBot and OpenCode, see the [mcp-install support list](https://github.com/nuwainfo/mcp-install#supported-backends). This is a reusable installer that registers MCP tools with AI clients. After registration, reload or restart the client as required and confirm that the tools can be called.
-
-A client that supports local HTTP MCP can also connect to `http://127.0.0.1:8765/mcp/`, using the private token in `api-token.txt` in the installation directory for Bearer authentication. Let the client read the token through its secure local configuration and protect the connection credential.
+For coding agents (AI assistants that carry out software development tasks) such as Codex and Claude Code, you can also ask the AI to register the tool using [mcp-install](https://github.com/nuwainfo/mcp-install); see that project's documentation for details. Desktop ChatGPT requires a [plugin](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) that supports local MCP, while [custom MCP connections from the cloud](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) require a supported connection channel configured separately.
 
 ### Once it's connected, how do I ask AI to supervise me?
 
@@ -110,7 +117,7 @@ For example, I could give it these instructions:
 >
 > When today's task is finished, confirm the result with me and end this supervision session.
 
-I've deliberately authorized the AI to use this tool. In the Start menu, Desktop Intervention → **Pause all interventions** clears active interruptions and prevents new ones. Only I can select **Resume interventions** to resume. Pressing Esc while an overlay is visible also pauses interventions. See the [project documentation](https://github.com/bear0330/desktop-intervention/blob/v0.3.0/README.md#local-override-and-safety) for more details about controls, limits and safety.
+I've deliberately authorized the AI to use this tool. In the Start menu, Desktop Intervention → **Pause all interventions** clears active interruptions and prevents new ones. Only I can select **Resume interventions** to resume. While an overlay is visible, Esc dismisses that overlay by default. Whether or not Escape dismissal is enabled, **Ctrl+Shift+F12** immediately closes the overlay and pauses all interventions. See the [project documentation](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md#local-override-and-safety) for more details about controls, limits and safety.
 
 In actual use, this feels very comfortable to me. It solves my distraction problem.
 

@@ -23,7 +23,7 @@ status: published
 
 一下子做文档，一下子做项目，一下子写代码，然后可能有三四个 AI 助手正在做事情，每个做完以后都等着我审核。这是一个快乐但又痛苦的日子。
 
-很快我就发现了一件事情。这些 AI 助手在做完的时候都会等着我审核嘛，可问题是，我的注意力没办法这样随意地切换。我可能还在专注于这个项目的一些讨论内容，还在跟这个 AI 一起做，等我把这项工作交给 AI 以后，才能切换到下一件事情。
+很快我就发现了一件事情。这些 AI 助手在做完的时候都会等着我审核嘛，可问题是，我的注意力没办法这样随意地切换。比如，我可能还在跟 AI 讨论某个项目，得先把这一轮的事情谈清楚、交给它去做，才能把注意力切换到下一项工作。
 
 <!-- more -->
 
@@ -53,6 +53,10 @@ status: published
 
 那回应什么呢？它会持续地问我，今天最重要的工作有没有进展？我为什么没有进展？如果有进展，它就可以在下一个检查点再看看我是不是按照进度在做；如果没有，它就会要求我回到原本的工作上面，防止我分心。
 
+![AI 助手小晴通过居中遮罩窗口询问我的实际工作进度](../../assets/posts/desktop-intervention/center-overlay.webp)
+
+*这是实际使用的画面：我的 AI 助手小晴在检查点追问进度，提醒我回到原本的工作。背景已做模糊处理，以保护工作信息。*
+
 这跟很多像 Stay Focused 这类专注工具的技巧有点像，只是这些程序可能更多是防止你一直去上 YouTube 或其他网站，而且规则比较固定。这个 AI 助手则像是个监督员一样，我给了它一个工具，让它能在我授权的范围内干预我的工作环境。
 
 ## Desktop Intervention：这个工具怎么用？
@@ -76,27 +80,30 @@ Desktop Intervention 是一个安装在 Windows 电脑上的后台服务。AI �
 
 这些能力可以组合使用。比如先发一条通知，接着用语音提醒，再视情况短暂地把屏幕变成黑白，同时显示一个文字横幅。AI 可以通过 MCP 的 `listCapabilities` 查询当前可用的能力及参数。
 
+![强度较高的红色全屏遮罩测试](../../assets/posts/desktop-intervention/strong-overlay.webp)
+
+*强度较高的干预测试：红色全屏遮罩让提醒更醒目，底部保留紧急暂停快捷键。背景已做模糊处理。*
+
 我希望的是能够持续提醒自己，所以每次干扰都设置明确的期限，保留处理紧急工作的能力。项目目前的屏幕色彩和声音／通知类提醒最长为 15 分钟，屏幕遮罩最长为 60 秒；遮罩可设置鼠标穿透。这是可供 AI 选择的能力，干预的时机及强度由 AI 按照我和它约定的策略决定。
 
 ### 安装与连接 MCP
 
-1. 到 [GitHub Releases](https://github.com/bear0330/desktop-intervention/releases) 下载 Windows 安装程序。本文撰写时的正式版本为 [v0.3.0](https://github.com/bear0330/desktop-intervention/releases/tag/v0.3.0)，可以直接下载 [desktop-intervention-setup.exe](https://github.com/bear0330/desktop-intervention/releases/download/v0.3.0/desktop-intervention-setup.exe)。
-2. 在自己的 Windows 电脑上运行安装程序。它会准备所需工具，并创建用户登录时启动的后台服务。安装包目前没有数字签名，请确认来源为项目官方 Release。
-3. 在能够操作本地电脑、支持本地 MCP 的 AI 助手中，把项目网址交给它，请它按照[项目安装与使用文档](https://github.com/bear0330/desktop-intervention/blob/v0.3.0/README.md)帮你完成所选 AI 客户端的 MCP 注册。
+1. 到 [GitHub Releases](https://github.com/bear0330/desktop-intervention/releases) 下载 Windows 安装程序，这里介绍的版本是 [v0.3.1](https://github.com/bear0330/desktop-intervention/releases/tag/v0.3.1)，可以直接下载 [desktop-intervention-setup.exe](https://github.com/bear0330/desktop-intervention/releases/download/v0.3.1/desktop-intervention-setup.exe)。
+2. 运行安装程序，按照默认设置一路点击“下一步”即可。它会自动准备所需工具，并在你登录 Windows 时启动后台服务。安装包目前没有数字签名，请确认是从项目官方 Release 下载的。
+3. 在能够操作本地电脑、支持本地 MCP 的 AI 助手中（例如桌面版 ChatGPT、Claude、Codex、Claude CLI〔Claude Code〕、OpenMausBot、Rakazo 等具备相应本地连接能力的版本），把项目网址交给它，请它自己阅读[安装与使用文档](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md)，帮你连接 MCP。
+
+支持本地 HTTP MCP 的 AI 助手（例如能够直接访问这台 Windows 电脑上的服务、且已允许本地端点的 [Rakazo](https://github.com/elie222/rakazo/blob/main/docs/self-host-integrations.md)）可以使用下面的连接信息。Token（连接令牌）相当于这个工具的密码。
+
+- MCP 地址：`http://127.0.0.1:8765/mcp/`
+- Token 默认文件位置：`%LOCALAPPDATA%\Programs\desktop-intervention\api-token.txt`（可直接粘贴到 Windows 文件资源管理器的地址栏打开）
 
 我会直接跟 AI 助手这样说：
 
-> 请阅读 https://github.com/bear0330/desktop-intervention 的安装与 MCP 文档，帮我将已安装的 Desktop Intervention 连接到目前使用的本地 AI 助手。只配置我选定的客户端。完成后请确认能调用 listCapabilities，并先让我确认，再做一次短暂的通知测试。
+> 请阅读 https://github.com/bear0330/desktop-intervention 的安装与 MCP 文档，帮我把电脑上已安装的 Desktop Intervention 连接到你目前使用的 AI 客户端。如果使用本地 HTTP MCP，请自己读取上述默认路径的 api-token.txt（或实际安装位置），并将 Token 填入客户端的 Bearer 认证配置。请将令牌保存在适当的本地凭证配置中，不要把它粘贴到对话或日志里。完成后确认能调用 listCapabilities，经我同意后做一次短暂的通知测试。
 
-安装程序会启动本地 HTTP 服务，但 MCP 客户端的注册由用户选择。比如 Claude Desktop 可以使用安装目录中的程序运行：
+就这样！让有本地操作能力的 AI 助手按照文档帮你处理配置；普通用户只需要在必要时确认授权或根据界面提示操作。
 
-```powershell
-& "$env:LOCALAPPDATA\Programs\desktop-intervention\desktop-intervention.exe" install --target claude-desktop
-```
-
-Claude Code、Codex、Grok Build、OpenMausBot、OpenCode 等本地客户端的注册方式可参考 [mcp-install 支持列表](https://github.com/nuwainfo/mcp-install#supported-backends)。这是一个帮助 MCP 工具注册到 AI 客户端的通用安装器。注册后按照客户端的要求重新加载或重启，确认工具可以被调用。
-
-支持本地 HTTP MCP 的客户端也可以连接 `http://127.0.0.1:8765/mcp/`，使用安装目录中 `api-token.txt` 的私密令牌进行 Bearer 认证。请让客户端在本地安全配置中读取令牌，保护连接凭证。
+如果你使用 Codex、Claude Code 等 Coding Agent（能够执行软件开发任务的 AI 助手），也可以请 AI 通过 [mcp-install](https://github.com/nuwainfo/mcp-install) 协助注册，详细方式见该项目文档。桌面版 ChatGPT 需要使用支持本地 MCP 的[插件方式](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)；从云端连接的[自定义 MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) 需要另外配置受支持的连接通道。
 
 ### 连好之后，怎么请 AI 监督我？
 
@@ -110,7 +117,7 @@ Claude Code、Codex、Grok Build、OpenMausBot、OpenCode 等本地客户端的�
 >
 > 今天的任务完成后，跟我确认结果并停止这次监督。
 
-这个工具是我主动授权给 AI 的。开始菜单里的 Desktop Intervention → **Pause all interventions** 可以随时清除干扰并暂停新的干预；我自己选择 **Resume interventions** 才会恢复。屏幕遮罩出现时也可以按 Esc 暂停。更详细的操作、限制及安全设计请见[项目文档](https://github.com/bear0330/desktop-intervention/blob/v0.3.0/README.md#local-override-and-safety)。
+这个工具是我主动授权给 AI 的。开始菜单里的 Desktop Intervention → **Pause all interventions** 可以随时清除干扰并暂停新的干预；我自己选择 **Resume interventions** 才会恢复。屏幕遮罩出现时，默认按 Esc 可以关闭这一次的遮罩窗口；无论遮罩是否允许 Esc 关闭，按 **Ctrl+Shift+F12** 都可以立即解除遮罩并暂停所有干预。更详细的操作、限制及安全设计请见[项目文档](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md#local-override-and-safety)。
 
 我实际使用起来感觉非常舒服。它解决了我分心的问题。
 
