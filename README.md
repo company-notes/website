@@ -1,104 +1,47 @@
 # Company Notes — Website
 
-The three-language Company Notes publication at https://company-notes.com/, powered by MkDocs Material Blog, Markdown, Python scripts, and GitHub Pages.
+[Company Notes](https://company-notes.com/) publishes practical notes on operating a company with AI in Traditional Chinese, English and Simplified Chinese.
 
-## How to publish a real Blog article
+**Start here for all article writing, editing, translation and publishing:** [文章編輯與發布指南](docs/editorial-publishing.md). That guide is the single source of truth for editorial policy, metadata, article assets, homepage placement, publication status and the publishing procedure.
 
-Create the same filename under all three language folders: content/zh-hant/blog/posts/, content/en/blog/posts/, and content/zh-hans/blog/posts/. Translate the title, description, alt text and body; keep the slug and other classification fields consistent.
+## Architecture
 
-Example frontmatter for a Traditional Chinese article:
+[Nuwa CMS](https://github.com/nuwainfo/nuwa-cms) owns the shared Markdown parser, article model and catalog, article indexes, RSS and SEO helpers, and staged site build. Install the immutable revision recorded in [requirements.txt](requirements.txt). Company Notes owns the content, brand, templates, localized routes, editorial policy and deployment.
 
-    ---
-    title: 我如何讓 Grok Bot 操作 ERPNext
-    date: 2026-11-01
-    slug: grokbot-erpnext
-    description: MCP 系統整合與授權架構的實際紀錄。
-    categories: [Toolkit]
-    tags: [MCP, ERPNext, permissions]
-    featured_image: assets/covers/integrations.svg
-    featured_image_alt: 系統串接示意圖
-    featured: true
-    featured_order: 5
-    status: review
-    ---
-
-Write a Markdown title, introductory paragraph, an HTML comment reading more between the two dashes, and your article content. The built-in Blog plugin handles category archives, tags, post URLs and pagination.
-
-## Classification rules (frontmatter is the only source of truth)
-
-- Field Notes, Playbooks, Toolkit are the three allowed categories. Set exactly one in the categories list.
-- Playbooks articles appear on the automatically generated Playbooks index and up to two guide tiles on the homepage.
-- Toolkit articles appear on the Toolkit index and one guide tile on the homepage.
-- All articles appear in the newest-posts area, sorted by date.
-- featured: true makes the post eligible for the featured lead, two supporting stories, and the reading carousel.
-- featured_order: 1 gives higher priority than 2 or 3. It is optional; when omitted, the post sorts behind ranked featured items.
-- featured_image is required for publicly displayed articles. Store the asset in shared/assets/covers/ (SVG, PNG, WebP, JPEG).
-- tags offer finer discovery within the MkDocs Blog.
-
-## Editorial stages and credibility
-
-- status: review — a PUBLICLY visible article which is clearly labelled AI-generated draft awaiting human review both on the homepage and article. The post has a noindex directive. This is not a private draft.
-- status: published — an article verified, revised and proofread by a human; the warning and noindex disappear.
-- draft: true — an unpublished post, excluded by MkDocs Material and the homepage compiler from the production site. This is suitable for work that is not ready to display at all.
-
-The four starter articles are all status: review. These are AI-written outlines, not audited operational case studies. The first editorial task is to replace illustrative generalities with actual hands-on evidence before setting status: published.
-
-The site's About page explains that human practical experience and judgment underpin published writing, while AI may help organize, polish and translate. Not 100% AI-free, not raw AI text masquerading as first-hand reporting.
-
-## Updating the homepage
-
-Do not edit content/{locale}/index.md, playbooks/index.md or toolkit/index.md by hand. They are regenerated on every build using scripts/render_home.py, templates/home.html.j2, and templates/homepages.json. The homepage carousel and all article links also come from real Markdown post metadata. The original illustration assets remain in shared/assets/covers/.
-
-Old links to /playbooks/organization/ and /playbooks/daily-operations/ are retained as navigation pages pointing to the actual Blog posts.
+- [EditorialCatalog.py](scripts/EditorialCatalog.py) supplies the site-specific metadata and cover validation. [check_content.py](scripts/check_content.py) checks translated article identities.
+- [SiteConfig.py](scripts/SiteConfig.py) reads site settings from [mkdocs.yml](mkdocs.yml) and [locales.json](templates/locales.json).
+- [build_site.py](scripts/build_site.py) orchestrates MkDocs Material, homepage rendering, localized feeds and SEO, using the CMS SiteBuilder. Complete staged output replaces the previous site only after a successful build.
+- [render_home.py](scripts/render_home.py) generates homepage and category content from article metadata and templates; [seo_postprocess.py](scripts/seo_postprocess.py) enriches generated head metadata and reconciles sitemaps.
+- [SiteFeeds.py](scripts/SiteFeeds.py) adapts localized article catalogs to the shared feed generator.
 
 ## Test and deploy
 
-Install dependencies with pip install -r requirements.txt, then run:
+Run from the repository root with Python 3.12, Git with SHA-256 support, Node.js and Chrome available. Git history is used for actual source modification dates; use a full checkout for SEO verification.
 
-    python scripts/build_site.py
-    python -m unittest discover -s tests -t . -p '*Test.py' -v
-    python scripts/build_site.py
+```bash
+python -m pip install -r requirements.txt -r REQUIREMENTS_TEST.txt
+node tests/test_locale_redirect.cjs
+node tests/test_radar.cjs
+python scripts/build_site.py
+python -m unittest discover -s tests -t . -p '*Test.py' -v
+python scripts/check_seo.py
+```
 
-Push to main: GitHub Actions validates three locales and automatically deploys to GitHub Pages, using the configured company-notes.com custom domain. Traditional Chinese is at /, English at /en/, and Simplified Chinese at /zh-hans/. Translation files are authored separately rather than automatically machine-translated during site building.
+The build generates the three localized sites under `site/`. The core flow uses Selenium and real Chrome against a local HTTP server serving the compiled site, including desktop/mobile subscription and article navigation. The [reusable validation workflow](.github/workflows/validate.yml) is the authoritative automated acceptance sequence. [pages.yml](.github/workflows/pages.yml) invokes it for pull requests and main; successful main validation uploads the artifact and deploys GitHub Pages.
 
-Background color and locale selectors continue to work on the published website.
+For local authoring, run `python scripts/build_site.py --prepare-only` and then `python -m mkdocs serve` to preview the default locale. Run `python scripts/build_site.py --validate-only` for source checks alone. Use the full acceptance commands above for release verification.
 
 ## Language routing for direct article links
 
 - Traditional Chinese lives at `/`, English at `/en/`, and Simplified Chinese at `/zh-hans/`.
-- A visitor entering the unprefixed homepage **or a direct article URL** (for example `/blog/grok-bot-backup/`) is routed to the same path under their saved language preference, or the browser language when no preference is saved. Queries and anchors are preserved.
-- Explicit `/en/` and `/zh-hans/` links always take precedence over automatic detection. Using the language menu saves the manual choice in local storage; visiting an unprefixed URL can therefore honor it later.
-- GitHub Pages serves static HTML, so the automatic redirect is client-side JavaScript. Search engines without JavaScript still see the canonical Traditional Chinese document and the site's alternate-language URLs.
-- Run `node tests/test_locale_redirect.cjs` to validate deep links and preferences locally.
+- A visitor entering the unprefixed homepage or a direct article URL is routed to the same path under their saved language preference, or the browser language when no preference is saved. Queries and anchors are preserved.
+- Explicit `/en/` and `/zh-hans/` links take precedence over automatic detection. The language menu saves the manual choice in local storage.
+- GitHub Pages serves static HTML; the automatic redirect is client-side JavaScript. Search engines without JavaScript see the canonical Traditional Chinese document and alternate-language URLs.
 
 ## RSS subscriptions
 
-Each localized site publishes a summary-only RSS 2.0 feed at its own `feed.xml`.
-The header, footer and HTML discovery metadata point to the current locale.
-Only `status: published` posts without `draft: true` are included. Titles, summaries
-and dates come from the existing Markdown metadata. Permanent article URLs are
-used as feed identities; editing a post does not create a new identity.
-
-[Nuwa CMS](https://github.com/nuwainfo/nuwa-cms) owns the reusable Markdown parser,
-article model and catalog, RSS generation, and build-directory operations.
-Install the reviewed package revision from `requirements.txt`. The local
-`EditorialCatalog.py` supplies Company Notes-specific validation.
-`scripts/SiteFeeds.py` adapts the article catalog and site configuration; `SiteConfig.py`
-reads the default navigation, locale links and description from `mkdocs.yml`;
-`templates/locales.json` adds translated settings and RSS labels. Other site generators
-use the same CMS package with their own article policy and renderer.
-
-For the RSS-focused tests, install the test-only requirements and run:
-
-    python -m pip install -r requirements.txt -r REQUIREMENTS_TEST.txt
-    python scripts/build_site.py
-
-The core flow uses Chrome through Selenium against a local HTTP server serving
-actual built pages at desktop and mobile widths, including both subscription entry
-points. The deployment workflow runs these tests before publishing.
+Each localized site publishes a summary-only RSS 2.0 feed at its own `feed.xml`. Header, footer and HTML discovery metadata point to the current locale. The [editorial guide's publication status table](docs/editorial-publishing.md#發布狀態) defines eligible articles. Titles, summaries and dates come from article frontmatter. Permanent article URLs are used as feed identities; editing a post updates the same item.
 
 ## CMS compatibility
 
-The reusable `.github/workflows/validate.yml` runs the same complete website suite
-for the normal Pages workflow and for an exact Nuwa CMS candidate. Candidate tests
-never deploy or upload a Pages artifact. The committed CMS pin remains unchanged.
+The reusable [validation workflow](.github/workflows/validate.yml) runs the same complete website suite for normal Pages publishing and an exact Nuwa CMS candidate. Candidate tests leave the committed CMS pin unchanged and omit deployment and Pages artifact upload. The public CMS release gate and private consumer gate are described in the [CMS compatibility guide](https://github.com/nuwainfo/nuwa-cms/blob/main/README.md#cross-repository-compatibility).
