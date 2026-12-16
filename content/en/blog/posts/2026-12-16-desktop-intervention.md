@@ -1,5 +1,5 @@
 ---
-title: "Let AI be my work coach: getting back on track with Desktop Intervention"
+title: "Stay focused: Let AI be my work coach"
 date: 2026-12-16
 slug: desktop-intervention
 description: "Managing several AI assistants at once fragmented my attention. I built a tool that lets an AI use MCP to intervene on my Windows desktop and help me stay focused on my most important work."
@@ -11,7 +11,7 @@ featured_image_alt: "AI work coach and desktop reminders"
 status: published
 ---
 
-# Let AI be my work coach: getting back on track with Desktop Intervention
+# Stay focused: Let AI be my work coach
 
 How can I get AI to supervise me and push me, as if I had a fitness coach sitting next to me while I work, so I keep getting back on track?
 
