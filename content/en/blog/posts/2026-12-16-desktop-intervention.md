@@ -17,9 +17,9 @@ How can I get AI to supervise me and push me, as if I had a fitness coach sittin
 
 I gave it some powerful tools so it can keep checking on me and pull me back on track. If you need something like this too, what I'm talking about here might be just the thing for you.
 
-![A red reminder banner appears above a gallery of landscape photos, asking me to review my current activity](../../assets/posts/desktop-intervention/banner-overlay.webp)
+![A centered Desktop Intervention reminder over the GitHub page asks me to return to writing and finish the first section of my draft](../../assets/posts/desktop-intervention/banner-overlay.webp)
 
-*What it looks like in practice: when I get distracted browsing another webpage, the AI can use Desktop Intervention to display a reminder across the top of my screen and prompt me to check what I am doing.*
+*What it looks like in practice: “AI assistant reminder: This is your focused writing time. Today's goal is to finish drafting the first section. You've been away from your work for a while. Return to the article and finish this section before taking a break!”*
 
 ## The AI productivity explosion also makes it easier for me to get distracted
 

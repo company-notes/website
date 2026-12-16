@@ -17,9 +17,9 @@ status: published
 
 我给了它一些强大的工具，让它可以不断地监督我，把我拉回正轨。如果你也需要这样的东西，这里说的东西正适合你。
 
-![浏览风景图片时，屏幕上方出现红色提醒横幅，写着“请重新确认目前的操作”](../../assets/posts/desktop-intervention/banner-overlay.webp)
+![Desktop Intervention 在 GitHub 页面上显示居中提醒，请我回到文章写作并完成第一节草稿](../../assets/posts/desktop-intervention/banner-overlay.webp)
 
-*实际效果：当我分心去浏览其他网页时，AI 可以通过 Desktop Intervention 在屏幕上方显示提醒，让我重新确认自己正在做的事情。*
+*实际效果：AI 助手在我的屏幕上提醒我，现在是写文章的专注时段，今天的目标是完成第一节草稿，请我先回到文章，写完这一段再休息。*
 
 ## AI 时代的生产力大爆发，却也让我更容易分心
 
