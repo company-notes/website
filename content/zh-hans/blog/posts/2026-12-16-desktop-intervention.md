@@ -15,7 +15,7 @@ status: published
 
 要怎么让 AI 来监督我、督促我，就好像工作的时候旁边有一个健身教练一样，让我持续地回到正轨呢？
 
-我给了它一些强大的工具，让它可以不断地监督我，把我拉回正轨。如果你也需要这样的东西，这里说的东西正适合你。
+我给了它一些强大的工具，让它可以不断地监督我，把我拉回正轨。如果你也需要这样的工具，这篇正适合你。
 
 ![Desktop Intervention 在 GitHub 页面上显示居中提醒，请我回到文章写作并完成第一节草稿](../../assets/posts/desktop-intervention/banner-overlay.webp)
 
@@ -94,7 +94,7 @@ Desktop Intervention 是一个安装在 Windows 电脑上的后台服务。AI �
 
 1. 到 [GitHub Releases](https://github.com/bear0330/desktop-intervention/releases) 下载 Windows 安装程序，这里介绍的版本是 [v0.3.1](https://github.com/bear0330/desktop-intervention/releases/tag/v0.3.1)，可以直接下载 [desktop-intervention-setup.exe](https://github.com/bear0330/desktop-intervention/releases/download/v0.3.1/desktop-intervention-setup.exe)。
 2. 运行安装程序，按照默认设置一路点击“下一步”即可。它会自动准备所需工具，并在你登录 Windows 时启动后台服务。安装包目前没有数字签名，请确认是从项目官方 Release 下载的。
-3. 在能够操作本地电脑、支持本地 MCP 的 AI 助手中（例如桌面版 ChatGPT、Claude、Codex、Claude CLI〔Claude Code〕、OpenMausBot、Rakazo 等具备相应本地连接能力的版本），把项目网址交给它，请它自己阅读[安装与使用文档](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md)，帮你连接 MCP。
+3. 在能够操作本地电脑、支持本地 MCP 的 AI 助手中（例如桌面版 ChatGPT、Claude、Codex、Claude CLI〔Claude Code〕、[OpenMausBot](https://github.com/milind-soni/OpenMausBot)、Rakazo 等具备相应本地连接能力的版本），把项目网址交给它，请它自己阅读[安装与使用文档](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md)，帮你连接 MCP。
 
 支持本地 HTTP MCP 的 AI 助手（例如能够直接访问这台 Windows 电脑上的服务、且已允许本地端点的 [Rakazo](https://github.com/elie222/rakazo/blob/main/docs/self-host-integrations.md)）可以使用下面的连接信息。Token（连接令牌）相当于这个工具的密码。
 
@@ -123,14 +123,14 @@ Desktop Intervention 是一个安装在 Windows 电脑上的后台服务。AI �
 
 这个工具是我主动授权给 AI 的。开始菜单里的 Desktop Intervention → **Pause all interventions** 可以随时清除干扰并暂停新的干预；我自己选择 **Resume interventions** 才会恢复。屏幕遮罩出现时，默认按 Esc 可以关闭这一次的遮罩窗口；无论遮罩是否允许 Esc 关闭，按 **Ctrl+Shift+F12** 都可以立即解除遮罩并暂停所有干预。更详细的操作、限制及安全设计请见[项目文档](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md#local-override-and-safety)。
 
-我实际使用起来感觉非常舒服。它解决了我分心的问题。
+我实际使用起来感觉非常舒服。就像前面小晴提醒我的那张图，它会在检查点追问我项目规划的进展，问我拆出了几项、有没有卡住。这样我就会把注意力拉回今天最重要的工作，重要的事情也比较不会一直被往后推。
 
 ## 下一步：让云端 AI 助手也能干预我的电脑
 
-你可能会发现一件事情，就是这个是本地的。因为它是要控制你的电脑，所以安装完以后，服务默认只提供本地连接。但是，如果我要使用像 Grok Bot、Muse 或 Dots 这样的云端 AI 助手来控制的话，应该怎么做呢？
+你可能会发现一件事情，就是这个是本地的。因为它是要控制你的电脑，所以安装完以后，服务默认只提供本地连接。但是，如果我要使用像 [Grok Bot](https://x.ai/bot)、[Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 或 [OpenAI dots](https://openai.com/index/introducing-dots/) 这样的云端 AI 助手来控制的话，应该怎么做呢？
 
 这就要提到我们下一篇的工具了：让本地 MCP 可以有一个受认证保护的正式 HTTPS 地址，好让支持这种连接方式的不同 AI 助手可以接入。届时会另外介绍连接与权限配置。
 
-**未完待续。**
+大家可以试试这个干扰工具，对我来说非常好用。
 
-大家可以试试这个干扰工具。对我来说非常好用。
+**未完待续。**
