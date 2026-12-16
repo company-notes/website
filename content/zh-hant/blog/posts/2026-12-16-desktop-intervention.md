@@ -15,7 +15,7 @@ status: published
 
 要怎麼讓 AI 來監督我、強制我，就好像在工作旁邊有一個健身教練一樣，讓我持續地進入正軌呢？
 
-我給了它一些強大的工具，讓它可以不斷地監督我，把我拉回正軌。如果你也需要這樣子的東西，這裡說的東西正適合你。
+我給了它一些強大的工具，讓它可以不斷地監督我，把我拉回正軌。如果你也需要這樣的工具，這篇正適合你。
 
 ![Desktop Intervention 在 GitHub 頁面上顯示中央提醒，請我回到文章寫作並完成第一節草稿](../../assets/posts/desktop-intervention/banner-overlay.webp)
 
@@ -94,7 +94,7 @@ Desktop Intervention 是一個安裝在 Windows 電腦上的背景服務。AI �
 
 1. 到 [GitHub Releases](https://github.com/bear0330/desktop-intervention/releases) 下載 Windows 安裝程式，目前介紹的版本是 [v0.3.1](https://github.com/bear0330/desktop-intervention/releases/tag/v0.3.1)，可以直接下載 [desktop-intervention-setup.exe](https://github.com/bear0330/desktop-intervention/releases/download/v0.3.1/desktop-intervention-setup.exe)。
 2. 執行安裝程式，照預設設定一路按「下一步」即可。它會自動準備所需工具，並在你登入 Windows 時啟動背景服務。安裝包目前未做數位簽章，請確認是從專案官方 Release 下載的。
-3. 在能操作本機電腦、支援本機 MCP 的 AI 助理中（例如桌面版 ChatGPT、Claude、Codex、Claude CLI〔Claude Code〕、OpenMausBot、Rakazo 等具備相應本機連線能力的版本），把專案網址交給它，請它自己閱讀[安裝與使用文件](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md)，幫你連接 MCP。
+3. 在能操作本機電腦、支援本機 MCP 的 AI 助理中（例如桌面版 ChatGPT、Claude、Codex、Claude CLI〔Claude Code〕、[OpenMausBot](https://github.com/milind-soni/OpenMausBot)、Rakazo 等具備相應本機連線能力的版本），把專案網址交給它，請它自己閱讀[安裝與使用文件](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md)，幫你連接 MCP。
 
 支援本機 HTTP MCP 的 AI 助理（例如能直接存取這台 Windows 電腦上服務、且已允許本機端點的 [Rakazo](https://github.com/elie222/rakazo/blob/main/docs/self-host-integrations.md)）可以使用下面的連線資訊。Token（連線權杖）相當於這個工具的密碼。
 
@@ -123,14 +123,14 @@ Desktop Intervention 是一個安裝在 Windows 電腦上的背景服務。AI �
 
 這個工具是我主動授權給 AI 的。開始功能表裡的 Desktop Intervention → **Pause all interventions** 可以隨時清除干擾並暫停新介入；我自己選擇 **Resume interventions** 才會恢復。螢幕覆蓋出現時，預設按 Esc 可以關閉這一次的覆蓋視窗；不論覆蓋是否允許 Esc 關閉，按 **Ctrl+Shift+F12** 都可以立即解除覆蓋並暫停所有介入。更詳細的操作、限制及安全設計請見 [專案文件](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md#local-override-and-safety)。
 
-我實際使用起來感覺非常舒服。它解決了我分心的問題。
+我實際使用起來感覺非常舒服。像是前面小晴提醒我的那張圖，它會在檢查點追問我專案規劃的進度，問我拆出了幾項、有沒有卡住。這樣我就會把注意力拉回今天最重要的工作，重要的事情也比較不會一直被往後延。
 
 ## 下一步：讓雲端 AI 助理也能介入我的電腦
 
-你可能會發現一件事情，就是這個是本機的。因為它是要控制你的電腦，所以安裝完以後，服務預設只提供本機連線。但是，如果我要使用像 Grok Bot、Muse 或 Dots 這樣的雲端 AI 助理來控制的話，應該怎麼做呢？
+你可能會發現一件事情，就是這個是本機的。因為它是要控制你的電腦，所以安裝完以後，服務預設只提供本機連線。但是，如果我要使用像 [Grok Bot](https://x.ai/bot)、[Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 或 [OpenAI dots](https://openai.com/index/introducing-dots/) 這樣的雲端 AI 助理來控制的話，應該怎麼做呢？
 
 這就要提到我們下一篇的工具了：讓本機的 MCP 可以有一個受驗證保護的正式 HTTPS 網址，好讓支援該連線方式的不同 AI 助理可以串接。屆時會另外介紹連線與權限設定。
 
-**未完待續。**
+大家可以試試看這個干擾工具，對我來說非常好用。
 
-大家可以試試看這個干擾工具。對我來說非常好用。
+**未完待續。**

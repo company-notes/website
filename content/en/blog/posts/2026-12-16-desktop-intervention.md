@@ -15,7 +15,7 @@ status: published
 
 How can I get AI to supervise me and push me, as if I had a fitness coach sitting next to me while I work, so I keep getting back on track?
 
-I gave it some powerful tools so it can keep checking on me and pull me back on track. If you need something like this too, what I'm talking about here might be just the thing for you.
+I gave it some powerful tools so it can keep checking on me and pull me back on track. If you need a tool like this too, this article is for you.
 
 ![A centered Desktop Intervention reminder over the GitHub page asks me to return to writing and finish the first section of my draft](../../assets/posts/desktop-intervention/banner-overlay.webp)
 
@@ -94,7 +94,7 @@ I want ongoing reminders, so each interruption has an explicit duration and leav
 
 1. Download the Windows installer from [GitHub Releases](https://github.com/bear0330/desktop-intervention/releases). The version covered here is [v0.3.1](https://github.com/bear0330/desktop-intervention/releases/tag/v0.3.1); you can download [desktop-intervention-setup.exe](https://github.com/bear0330/desktop-intervention/releases/download/v0.3.1/desktop-intervention-setup.exe) directly.
 2. Run the installer and keep clicking Next with the default settings. It automatically prepares the required tools and starts the background service when you sign in to Windows. The installer is currently unsigned, so verify that you downloaded it from the project's official release.
-3. Give the project URL to an AI assistant that can operate your computer and supports local MCP (for example, compatible versions of desktop ChatGPT, Claude, Codex, Claude CLI [Claude Code], OpenMausBot or Rakazo). Ask it to read the [installation and usage documentation](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md) and connect MCP for you.
+3. Give the project URL to an AI assistant that can operate your computer and supports local MCP (for example, compatible versions of desktop ChatGPT, Claude, Codex, Claude CLI [Claude Code], [OpenMausBot](https://github.com/milind-soni/OpenMausBot) or Rakazo). Ask it to read the [installation and usage documentation](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md) and connect MCP for you.
 
 AI assistants that support local HTTP MCP (such as [Rakazo](https://github.com/elie222/rakazo/blob/main/docs/self-host-integrations.md) when its runtime can directly reach the service on this Windows computer and local endpoints are permitted) can use the following connection details. The token is essentially the password for this tool.
 
@@ -123,14 +123,14 @@ For example, I could give it these instructions:
 
 I've deliberately authorized the AI to use this tool. In the Start menu, Desktop Intervention → **Pause all interventions** clears active interruptions and prevents new ones. Only I can select **Resume interventions** to resume. While an overlay is visible, Esc dismisses that overlay by default. Whether or not Escape dismissal is enabled, **Ctrl+Shift+F12** immediately closes the overlay and pauses all interventions. See the [project documentation](https://github.com/bear0330/desktop-intervention/blob/v0.3.1/README.md#local-override-and-safety) for more details about controls, limits and safety.
 
-In actual use, this feels very comfortable to me. It solves my distraction problem.
+In actual use, this feels very comfortable to me. Take the earlier screenshot of Xiaoqing's reminder: at a checkpoint, she asks about my project planning progress, how many items I've broken down and whether I'm stuck. That brings my attention back to today's most important work, making it less likely to keep getting pushed back.
 
 ## Next: letting cloud AI assistants intervene on my computer too
 
-You might notice something: this is local. Because it needs to control your computer, the installed service accepts local connections by default. But what if I want to control it using cloud AI assistants like Grok Bot, Muse or Dots?
+You might notice something: this is local. Because it needs to control your computer, the installed service accepts local connections by default. But what if I want to control it using cloud AI assistants like [Grok Bot](https://x.ai/bot), [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) or [OpenAI dots](https://openai.com/index/introducing-dots/)?
 
 That brings us to the tool in our next article: giving a local MCP service an authenticated HTTPS address so different AI assistants that support that connection method can connect. I'll cover the connection and permission setup separately.
 
-**To be continued.**
-
 Give this interruption tool a try. It's been very useful for me.
+
+**To be continued.**
