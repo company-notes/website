@@ -1,5 +1,5 @@
 ---
-title: "讓 AI 當我的工作健身教練：用 Desktop Intervention 把自己拉回正軌"
+title: "不再分心，讓 AI 當我的工作健身教練"
 date: 2026-12-16
 slug: desktop-intervention
 description: "同時指揮多個 AI 助理，反而讓我的注意力變得零碎。我做了一個能讓 AI 透過 MCP 介入 Windows 桌面的工具，協助自己持續專注於最重要的工作。"
@@ -11,7 +11,7 @@ featured_image_alt: "AI 工作教練與桌面提醒工具"
 status: published
 ---
 
-# 讓 AI 當我的工作健身教練：用 Desktop Intervention 把自己拉回正軌
+# 不再分心，讓 AI 當我的工作健身教練
 
 要怎麼讓 AI 來監督我、強制我，就好像在工作旁邊有一個健身教練一樣，讓我持續地進入正軌呢？
 
