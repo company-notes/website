@@ -88,6 +88,8 @@ We use our own MailTrigger service to deliver messages, so we’re starting out 
 
 Once you have your code, [sign up and connect your assistants on the Nuwa Agent Relay website](https://agent-relay.company-notes.com/).
 
+When you first sign in to create your Agent Address, enter the invitation code you received in the **Registration key** field.
+
 If you’d like to configure it yourself or see how the switchboard routes calls, take a look at the [Nuwa Agent Relay project and setup guides on GitHub](https://github.com/company-notes/nuwa-agent-relay-mcp).
 
 For a first call, I’d pick two assistants who often need each other’s help and have one ask the other, “Which cut of the ad did the client pick in the end?”
