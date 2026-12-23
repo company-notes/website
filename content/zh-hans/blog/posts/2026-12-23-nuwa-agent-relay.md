@@ -88,6 +88,8 @@ Nuwa Relay 就像公司的电话总机。默认的做法是每间办公室先找
 
 拿到邀请码后，再到 [Nuwa Agent Relay 官网注册并接入助手](https://agent-relay.company-notes.com/)。
 
+首次登录并创建 Agent Address 时，记得在「注册密钥」这一栏填入你收到的邀请码。
+
 如果你想自己动手配置，或想知道总机怎么转接，可以看 [GitHub 上的 Nuwa Agent Relay 项目与配置文档](https://github.com/company-notes/nuwa-agent-relay-mcp)。
 
 第一次试，我会先挑两个平常就得互相帮忙的助手，请其中一个问另一个“客户最后选的是哪一版广告片？”
