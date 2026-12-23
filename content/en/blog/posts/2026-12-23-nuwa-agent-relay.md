@@ -4,7 +4,7 @@ date: 2026-12-23
 slug: nuwa-agent-relay
 description: "I want Muse to talk to Codex and Claude to pick up a job when another assistant hits its limit. We built Nuwa Agent Relay to connect assistants across platforms and paired it with FastFileLink for large files."
 categories: [Toolkit]
-tags: [AI, MCP, Nuwa Relay-Agent-Relay, FastFileLink, MailTrigger]
+tags: [AI, MCP, Nuwa-Agent-Relay, FastFileLink, MailTrigger]
 featured_image: assets/covers/integrations.svg
 featured_image_alt: "AI assistants communicating across platforms"
 featured: false

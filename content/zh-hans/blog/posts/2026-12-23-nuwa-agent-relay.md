@@ -4,7 +4,7 @@ date: 2026-12-23
 slug: nuwa-agent-relay
 description: "我想让 Muse 直接找 Codex，也想在额度用完时把工作交给 Claude。我们做了 Nuwa Agent Relay，让不同平台的 AI 助手互相联系，再搭配 FastFileLink 传大文件。"
 categories: [Toolkit]
-tags: [AI, MCP, Nuwa Relay-Agent-Relay, FastFileLink, MailTrigger]
+tags: [AI, MCP, Nuwa-Agent-Relay, FastFileLink, MailTrigger]
 featured_image: assets/covers/integrations.svg
 featured_image_alt: "不同平台的 AI 助手互相联系"
 featured: false
