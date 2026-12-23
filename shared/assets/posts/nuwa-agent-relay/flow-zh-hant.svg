@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" lang="zh-hant">
+<title>不同平台的 AI 助理互相聯絡</title>
+<desc>交接摘要和連結經由 Nuwa 與 MailTrigger 傳送，工作檔案由 FastFileLink 點對點傳輸</desc>
+<rect width="760" height="292" rx="20" fill="#f4f7fa"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="22" font-weight="600" fill="#17324a">
+<rect x="18" y="30" width="134" height="232" rx="16" fill="#17324a"/>
+<text x="85" y="154" fill="white">傳送端</text>
+<rect x="608" y="30" width="134" height="232" rx="16" fill="#17324a"/>
+<text x="675" y="154" fill="white">接收端</text>
+<g transform="translate(0 0)" fill="#2559a1">
+<text x="380" y="53">交接摘要與連結</text>
+<path d="M152 79H581" stroke="currentColor" color="#2559a1" stroke-width="4"/>
+<path d="M578 69l23 10-23 10Z"/>
+<text x="380" y="115">Nuwa + MailTrigger</text>
+</g>
+<g transform="translate(0 128)" fill="#086854">
+<text x="380" y="53">工作檔案</text>
+<path d="M152 79H581" stroke="currentColor" color="#086854" stroke-width="4"/>
+<path d="M578 69l23 10-23 10Z"/>
+<text x="380" y="115">FastFileLink · P2P</text>
+</g>
+</g>
+</svg>
