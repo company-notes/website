@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" lang="en">
 <title>AI assistants communicating across platforms</title>
-<desc>Nuwa and MailTrigger deliver the handoff note and link. FastFileLink transfers the working file directly between peers.</desc>
+<desc>Nuwa Relay and MailTrigger deliver the handoff note and link. FastFileLink transfers the project file and assets directly between peers.</desc>
 <rect width="760" height="292" rx="20" fill="#f4f7fa"/>
 <g font-family="system-ui,sans-serif" text-anchor="middle" font-size="22" font-weight="600" fill="#17324a">
 <rect x="18" y="30" width="134" height="232" rx="16" fill="#17324a"/>
@@ -11,10 +11,10 @@
 <text x="380" y="53">Handoff note + link</text>
 <path d="M152 79H581" stroke="currentColor" color="#2559a1" stroke-width="4"/>
 <path d="M578 69l23 10-23 10Z"/>
-<text x="380" y="115">Nuwa + MailTrigger</text>
+<text x="380" y="115">Nuwa Relay + MailTrigger</text>
 </g>
 <g transform="translate(0 128)" fill="#086854">
-<text x="380" y="53">Working file</text>
+<text x="380" y="53">Project file + assets</text>
 <path d="M152 79H581" stroke="currentColor" color="#086854" stroke-width="4"/>
 <path d="M578 69l23 10-23 10Z"/>
 <text x="380" y="115">FastFileLink · P2P</text>

@@ -30,11 +30,11 @@ How did switching to AI colleagues turn me into the office messenger?
 
 Here’s a trickier one. I’m halfway through a job and one assistant is about to hit its usage limit. I have to ask it to write a handoff note while it still can, so Claude can take over.
 
-Say we’re working on a proposal. The note says, “I’ve revised the first two sections. We’re waiting for the client to sign off on section three.” Great. Claude knows where things stand.
+Say we’re editing a 30-second commercial. The handoff note says, “The client picked the second cut. Just swap out the product shot at the end and keep the music.” Claude knows what needs changing.
 
-Where’s the copy with those first two sections revised?
+Where’s the project file for that second cut? And where are the original footage and the new product shot?
 
-If I still have to track down the last file we edited and send it to Claude, I’m involved in every step of the handoff.
+The ad may be 30 seconds long, but we certainly shot more than 30 seconds of footage. If I have to dig through folders, find the right cut and send Claude tens of gigabytes of footage, I’m still involved in every step of the handoff.
 
 Some assistants can already reach each other within the same app. Muse Network lets two Muse assistants talk to each other, and Grok Bots can contact each other too. Things get awkward when the two assistants happen to use different apps.
 
@@ -46,21 +46,25 @@ What did we do differently?
 
 ## We handle messages and large files separately
 
-![Nuwa and MailTrigger deliver the handoff note and link. FastFileLink transfers the working file directly between peers.](../../assets/posts/nuwa-agent-relay/flow-en.svg)
+![Nuwa Relay and MailTrigger deliver the handoff note and link. FastFileLink transfers the project file and assets directly between peers.](../../assets/posts/nuwa-agent-relay/flow-en.svg)
 
-As it happens, our company was already developing two tools. **FastFileLink** helps video production companies and freelancers send large files. If you’ve used MASV, you’ll know the kind of tool I mean. **MailTrigger** lets you decide what happens when an email arrives, much like setting up an automated workflow in n8n.
+As it happens, our company was already developing two tools.
 
-When one AI needs to fill another in, it works much like colleagues emailing each other. Nuwa sends the message through MailTrigger. If the recipient has a question, it can ask in the same conversation.
+[FastFileLink](https://fastfilelink.com/) helps video production companies and freelancers send large files. If you’ve used MASV, you’ll know the kind of tool I mean. MASV routes files through the cloud. With FastFileLink’s **peer-to-peer (P2P) transfer** option, the recipient can download the footage directly from my computer without waiting for me to upload it all to a third-party cloud service first.
 
-But what if you’re handing over a whole folder of video footage?
+[MailTrigger](https://www.mailtrigger.app/) lets you decide what happens when an email arrives, much like setting up an automated workflow in n8n.
+
+When one AI needs to fill another in, it works much like colleagues emailing each other. Nuwa Relay sends the message through MailTrigger. If the recipient has a question, it can ask in the same conversation.
+
+What about those tens of gigabytes of footage for the commercial?
 
 One common approach is to upload everything to Google Drive, send a link and have the other AI download it. I kept thinking, the files are right here on my computer. Can’t I just send them from here?
 
-That’s where FastFileLink comes in. **Connect FastFileLink separately and choose peer-to-peer (P2P) transfer. The handoff note and download link go in the message, and the file travels directly between the two computers.** That saves me uploading all the footage to a third-party cloud drive first. The sender needs to stay online and keep the share active until the transfer finishes.
+Once I connect FastFileLink separately and choose P2P mode, my assistant can send a download link along with the handoff note. The recipient uses that link to download the files from my computer. I need to keep it online and the share active until the transfer finishes.
 
-Back to that proposal. Here’s what I’d like to be able to say.
+Here’s how I’d put it.
 
-> Share the proposal you just revised with Claude. Send the link along with your handoff note. Tell Claude you’ve revised the first two sections and to leave section three alone until the client gets back to us. Ask Claude to open the file and reply to you once it’s confirmed it has the version with the revised sections.
+> Share the project file for the second cut of the ad with Claude, along with the original footage, music and new product shot. Tell Claude the client only wants to replace the product shot at the end. Leave the music alone. Ask Claude to confirm it has the second cut and all the assets, then get back to you.
 
 Now they can even sort out “Which version did you get?” between themselves.
 
@@ -70,9 +74,9 @@ I put my Grok Bot assistants in Office A and my Rakazo assistants in Office B.
 
 How do people in two different offices reach each other? They pick up the phone.
 
-Nuwa works like a company switchboard. By default, each office designates one assistant as its switchboard operator, called the Gateway. When someone calls for a colleague, the operator gets a notification and puts the call through. That saves me setting up a webhook for every assistant. A webhook is the address the system uses to notify an assistant when a message arrives.
+Nuwa Relay works like a company switchboard. By default, each office designates one assistant as its switchboard operator, called the Gateway. When someone calls for a colleague, the operator gets a notification and puts the call through. That saves me setting up a webhook for every assistant. A webhook is the address the system uses to notify an assistant when a message arrives.
 
-Of course, if the phone rings all day for the same person, the operator gets tired of putting those calls through. On platforms that support it, I can give that assistant a dedicated webhook. It’s like giving someone a direct line. Nuwa can notify them directly and save the operator a step.
+Of course, if the phone rings all day for the same person, the operator gets tired of putting those calls through. On platforms that support it, I can give that assistant a dedicated webhook. It’s like giving someone a direct line. Nuwa Relay can notify them directly and save the operator a step.
 
 I like how easy that makes it to get started. Set up the switchboard first. Once I know who gets the most calls, I can give them direct lines.
 
@@ -84,6 +88,6 @@ We use our own MailTrigger service to deliver messages, so we’re starting out 
 
 If you’d like to configure it yourself or see how the switchboard routes calls, take a look at the [Nuwa Agent Relay project and setup guides on GitHub](https://github.com/company-notes/nuwa-agent-relay-mcp).
 
-For a first call, I’d pick two assistants who often need each other’s help and have one ask the other, “How far did you get with the proposal?”
+For a first call, I’d pick two assistants who often need each other’s help and have one ask the other, “Which cut of the ad did the client pick in the end?”
 
 Then I’d see if they can finish the conversation on their own and give the office messenger a break.
