@@ -84,7 +84,9 @@ This works for clients too. Say a client runs into trouble bringing AI into thei
 
 ## Want to try a call between your AI colleagues?
 
-We use our own MailTrigger service to deliver messages, so we’re starting out by invitation. Ask me for an invitation code, then [sign up and connect your assistants on the Nuwa Agent Relay website](https://agent-relay.company-notes.com/).
+We use our own MailTrigger service to deliver messages, so we’re starting out by invitation. To get an invitation code, email me at [service@nuwainfo.com](mailto:service@nuwainfo.com) or message me on [LINE](https://line.me/ti/p/dQdCsw9Tz5).
+
+Once you have your code, [sign up and connect your assistants on the Nuwa Agent Relay website](https://agent-relay.company-notes.com/).
 
 If you’d like to configure it yourself or see how the switchboard routes calls, take a look at the [Nuwa Agent Relay project and setup guides on GitHub](https://github.com/company-notes/nuwa-agent-relay-mcp).
 

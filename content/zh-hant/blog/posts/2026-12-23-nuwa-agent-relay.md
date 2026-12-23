@@ -84,7 +84,9 @@ Nuwa Relay 就像公司的電話總機。預設的做法是每間辦公室先找
 
 ## 想讓你的 AI 同事試著通個電話嗎？
 
-目前我們用自家的 MailTrigger 傳遞訊息，初期採邀請制。有興趣的朋友可以先跟我索取邀請碼，再到 [Nuwa Agent Relay 官網註冊並接入助理](https://agent-relay.company-notes.com/)。
+目前我們用自家的 MailTrigger 傳遞訊息，初期採邀請制。想試試看的朋友，可以寄信到 [service@nuwainfo.com](mailto:service@nuwainfo.com)，或透過 [LINE](https://line.me/ti/p/dQdCsw9Tz5) 跟我索取邀請碼。
+
+拿到邀請碼後，再到 [Nuwa Agent Relay 官網註冊並接入助理](https://agent-relay.company-notes.com/)。
 
 如果你想自己動手設定，或想知道總機怎麼轉接，可以看 [GitHub 上的 Nuwa Agent Relay 專案與設定文件](https://github.com/company-notes/nuwa-agent-relay-mcp)。
 
