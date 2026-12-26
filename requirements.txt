@@ -3,4 +3,4 @@ mkdocs-material>=9.6,<10
 PyYAML>=6.0,<7
 Jinja2>=3.1,<4
 Pillow>=11,<13
-nuwa-cms @ git+https://github.com/nuwainfo/nuwa-cms.git@20ead1213753544f6bca5226fc0bcb478a5cacb4e092be0560b0e9dc9103d2b2
+nuwa-cms @ git+https://github.com/nuwainfo/nuwa-cms.git@3c65a59a0b5e960b14e165f8a068324e236c72ae926ea9931880e2d4cae5b55b

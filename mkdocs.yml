@@ -60,6 +60,9 @@ extra_javascript:
   - javascripts/rss.js
 extra:
   locale: zh-hant
+  visit_counter:
+    endpoint: https://traffic.nuwainfo.com/
+    website_id: 4234315f-0690-43ab-98dd-f04ff7cba309
   alternate:
     - name: 繁體中文
       link: /

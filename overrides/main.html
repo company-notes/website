@@ -4,8 +4,9 @@
   {% if config.extra.rss %}
     <link rel="alternate" type="application/rss+xml" href="{{ config.extra.rss.path | e }}" title="{{ config.extra.rss.label | e }}">
   {% endif %}
-  {# Umami tracking: inherited by every page in all three localized builds. #}
-  <script defer src="https://traffic.nuwainfo.com/script.js" data-website-id="4234315f-0690-43ab-98dd-f04ff7cba309"></script>
+  {% if config.extra.visitCounterTag %}
+    {{ config.extra.visitCounterTag }}
+  {% endif %}
   {% if page and page.meta and page.meta.status == "review" %}
   <meta name="robots" content="noindex, follow">
   {% endif %}
@@ -23,28 +24,23 @@
       }
       document.documentElement.dataset.cnPaper = selected;
 
+      {% if config.extra.languagePreference %}
       var path = location.pathname;
       // A language prefix is an explicit visitor choice: never override it.
       if (/^\/(?:en|zh-hans)(?:\/|$)/.test(path)) return;
       // Only redirect actual content sections, not assets, sitemap or unknown paths.
       if (path !== '/' && !/^\/(?:blog|playbooks|toolkit|about)(?:\/|$)/.test(path)) return;
 
-      var lang = null;
-      try { lang = localStorage.getItem('company-notes:language'); } catch (_) {}
-      if (lang !== 'zh-hant' && lang !== 'zh-hans' && lang !== 'en') {
-        var languages = navigator.languages && navigator.languages.length
-          ? navigator.languages : [navigator.language || ''];
-        lang = 'en';
-        for (var i = 0; i < languages.length; i++) {
-          var browserLanguage = String(languages[i] || '').toLowerCase().replace(/_/g, '-');
-          if (/^zh-(?:cn|sg|hans)(?:-|$)/.test(browserLanguage)) { lang = 'zh-hans'; break; }
-          if (browserLanguage.indexOf('zh') === 0) { lang = 'zh-hant'; break; }
-          if (browserLanguage.indexOf('en') === 0) { lang = 'en'; break; }
-        }
-      }
+      {{ config.extra.languagePreference.source | indent(6) }}
+
+      var saved = null;
+      try { saved = localStorage.getItem('company-notes:language'); } catch (_) {}
+      var preference = new LanguagePreference({{ config.extra.languagePreference.settings | tojson }});
+      var lang = preference.choose(saved, navigator.languages);
       if (lang === 'en' || lang === 'zh-hans') {
         location.replace('/' + lang + path + location.search + location.hash);
       }
+      {% endif %}
     })();
   </script>
   {% if page %}
