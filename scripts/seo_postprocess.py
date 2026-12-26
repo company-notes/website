@@ -159,7 +159,7 @@ class SEOPostprocessor:
         category = (info.get('categories') or [''])[0] if info else ''
         cover = CATEGORIES.get(category, 'company-notes')
         availableLocales = {key for key in self.locales if (key, route) in pages}
-        alternatives = [] if isReview else self.seo.alternateLinks(route, availableLocales, 'zh-hant')
+        alternatives = [] if isReview else self.seo.alternateLinks(route, availableLocales, self.config.defaultLocale)
 
         image = self.siteRoot + '/assets/social/' + cover + '.png'
         langValue = self.locales[locale][1]

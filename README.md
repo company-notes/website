@@ -34,7 +34,7 @@ For local authoring, run `python scripts/build_site.py --prepare-only` and then 
 ## Language routing for direct article links
 
 - Traditional Chinese lives at `/`, English at `/en/`, and Simplified Chinese at `/zh-hans/`.
-- A visitor entering the unprefixed homepage or a direct article URL is routed to the same path under their saved language preference, or the browser language when no preference is saved. Queries and anchors are preserved.
+- A visitor entering the unprefixed homepage or a direct article URL is routed to the same path under their saved language preference, or the first of their browser languages that the site has. Nuwa CMS owns this rule, so all Nuwa websites pick the same language. Queries and anchors are preserved.
 - Explicit `/en/` and `/zh-hans/` links take precedence over automatic detection. The language menu saves the manual choice in local storage.
 - GitHub Pages serves static HTML; the automatic redirect is client-side JavaScript. Search engines without JavaScript see the canonical Traditional Chinese document and alternate-language URLs.
 
