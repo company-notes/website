@@ -1,5 +1,6 @@
 // Check browser-side locale routing without any test dependency.
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -7,7 +8,20 @@ const vm = require('node:vm');
 const template = fs.readFileSync(path.join(__dirname, '..', 'overrides', 'main.html'), 'utf8');
 const match = template.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(match, 'Main template must include the early locale redirect');
-const bootstrap = match[1];
+
+// The build fills in the language rule that the Nuwa websites share.
+const readShared = `
+import json, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from build_site import CompanyNotesRenderer
+print(json.dumps(CompanyNotesRenderer(Path('.').resolve()).sharedScripts['languagePreference']))
+`;
+const shared = JSON.parse(execFileSync('python', ['-c', readShared], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }));
+const bootstrap = match[1]
+  .replace(/{{ config\.extra\.languagePreference\.source.*?}}/, () => shared.source)
+  .replace(/{{ config\.extra\.languagePreference\.settings.*?}}/, () => JSON.stringify(shared.settings))
+  .replace(/{%.*?%}/g, '');
 
 function visit(pathname, options = {}) {
   let redirectedTo = null;
@@ -53,6 +67,9 @@ const checks = [
   ['browser Simplified Chinese on an article', '/blog/grok-bot-backup/', { browser: 'zh-CN' }, '/zh-hans/blog/grok-bot-backup/'],
   ['browser zh-Hans on an article', '/blog/grok-bot-backup/', { browser: 'zh-Hans' }, '/zh-hans/blog/grok-bot-backup/'],
   ['browser zh-SG on a static content page', '/about/', { browser: 'zh-SG' }, '/zh-hans/about/'],
+  ['browser zh-MY reads Simplified Chinese', '/about/', { browser: 'zh-MY' }, '/zh-hans/about/'],
+  ['second browser language is used when the site lacks the first', '/about/', { browserLanguages: ['ja', 'zh-CN'] }, '/zh-hans/about/'],
+  ['no browser language keeps the default page', '/about/', { browserLanguages: [] }, null],
   ['browser zh-TW keeps Traditional Chinese', '/blog/grok-bot-backup/', { browser: 'zh-TW' }, null],
   ['saved Traditional wins over English browser', '/blog/grok-bot-backup/', { browser: 'en-US', savedLanguage: 'zh-hant' }, null],
   ['saved English wins over Traditional browser', '/', { browser: 'zh-TW', savedLanguage: 'en' }, '/en/'],

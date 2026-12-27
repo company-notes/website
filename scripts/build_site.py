@@ -6,22 +6,34 @@ import copy
 from pathlib import Path
 import subprocess
 import sys
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import yaml
 
 from check_content import ContentValidation
 from render_home import HomeRenderer
-from nuwa_cms import BuildDirectory, Renderer, RSSFeed, SiteBuilder
+from nuwa_cms import BuildDirectory, LanguagePreference, Renderer, RobotsFile, RSSFeed, SiteBuilder, Sitemap
 from SiteConfig import SiteConfig
 from SiteFeeds import SiteFeeds
 from seo_postprocess import SEOPostprocessor
 
 
 class CompanyNotesRenderer(Renderer):
+    ANALYTICS_PATH = 'javascripts/analytics.js'
+
     def __init__(self, root):
         self.root = root
         self.config = SiteConfig(root)
+
+    @property
+    def sharedScripts(self):
+        """Return what the page template needs to pick a language and count visits."""
+        languages = LanguagePreference(self.config)
+
+        return {
+            'languagePreference': {'source': languages.source, 'settings': languages.settings},
+            'visitCounterTag': self.config.analytics.tag(f'/{self.ANALYTICS_PATH}'),
+        }
 
     def prepareAssets(self):
         source = self.root / 'shared'
@@ -55,6 +67,7 @@ class CompanyNotesRenderer(Renderer):
         })
         config['theme']['language'] = locale.theme
         config['extra']['locale'] = locale.key
+        config['extra'].update(self.sharedScripts)
 
         feedPath = locale.path + RSSFeed.FILENAME
         config['extra']['rss'] = {'path': feedPath, 'label': locale.rssLabel}
@@ -83,10 +96,8 @@ class CompanyNotesRenderer(Renderer):
         (site / 'CNAME').write_text(domain + '\n', encoding='utf-8')
         (site / '.nojekyll').write_text('', encoding='utf-8')
 
-        sitemaps = ''.join(f'Sitemap: {self.config.localizedURL(locale)}sitemap.xml\n'
-                           for locale in self.config.locales.values())
-        (site / 'robots.txt').write_text('User-agent: *\nAllow: /\n' + sitemaps,
-                                             encoding='utf-8')
+        RobotsFile.writePublic(site, [urljoin(self.config.localizedURL(locale), Sitemap.FILENAME)
+                                      for locale in self.config.locales.values()])
 
     def prepare(self):
         self._validateNavigation()
@@ -98,6 +109,8 @@ class CompanyNotesRenderer(Renderer):
     def render(self, output):
         for locale in self.config.locales.values():
             self._buildLocale(locale, output.directory)
+
+        (output.directory / self.ANALYTICS_PATH).write_text(self.config.analytics.source, encoding='utf-8')
 
     def publishMetadata(self, output):
         SEOPostprocessor(self.root).finalize(output.directory)

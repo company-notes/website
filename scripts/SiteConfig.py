@@ -3,17 +3,17 @@
 from dataclasses import dataclass
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
-from nuwa_cms import LocaleConfig as CMSLocaleConfig, SiteConfig as CMSSiteConfig
+from nuwa_cms import Analytics, LocaleConfig as CMSLocaleConfig, SiteConfig as CMSSiteConfig
 
 
 @dataclass(frozen=True)
 class LocaleConfig(CMSLocaleConfig):
     theme: str
     nav: tuple
-    ogLocale: str
     rssLabel: str
 
 
@@ -47,7 +47,10 @@ class SiteConfig(CMSSiteConfig):
                 ogLocale=data['og_locale'], rssLabel=data['rss_label']
             ))
 
-        super().__init__(self.base['site_name'], self.base['site_url'], locales)
+        super().__init__(self.base['site_name'], self.base['site_url'], locales, defaultLocale=defaultLocale)
+
+        visitCounter = self.base['extra']['visit_counter']
+        self.analytics = Analytics(visitCounter['endpoint'], visitCounter['website_id'], urlsplit(self.siteURL).hostname)
 
         if set(self.locales) != set(localeData):
             raise ValueError('Locale settings must match MkDocs language links')

@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 
-from nuwa_cms import MarkdownDocument
+from nuwa_cms import ArticleTranslations, MarkdownDocument
 from EditorialCatalog import EditorialCatalog
 from SiteConfig import SiteConfig
 
@@ -13,49 +13,17 @@ meta = MarkdownDocument.readMetadata
 
 
 class ContentValidation:
-    SOURCE_LOCALE = 'zh-hant'
-    SHARED_FIELDS = ('slug', 'date', 'categories', 'featured', 'featured_order',
-                     'featured_image', 'status', 'draft')
+    SHARED_FIELDS = ('featured_image',)
 
     def __init__(self, root: Path):
         self.root = root
-        self.locales = tuple(SiteConfig(root).locales)
-
-    def _localeArticles(self, locale):
-        catalog = EditorialCatalog(self.root, locale)
-
-        return {article.path.relative_to(catalog.directory).as_posix(): article
-                for article in catalog.readArticles()}
-
-    def _translationErrors(self, sourceArticles, translatedArticles, locale):
-        for name, source in sourceArticles.items():
-            translated = translatedArticles.get(name)
-            if translated is None:
-                yield f'{name}: missing {locale} translation'
-                continue
-
-            for key in self.SHARED_FIELDS:
-                if source.metadata.get(key) != translated.metadata.get(key):
-                    yield f'{locale}/{name}: {key} differs from {self.SOURCE_LOCALE}'
-
-        for name in translatedArticles.keys() - sourceArticles.keys():
-            yield f'{locale}/{name}: no source article'
+        self.config = SiteConfig(root)
 
     def validate(self):
-        sourceArticles = self._localeArticles(self.SOURCE_LOCALE)
-        errors = []
+        catalogs = {locale: EditorialCatalog(self.root, locale) for locale in self.config.locales}
+        count = ArticleTranslations(catalogs, self.config.defaultLocale, siteFields=self.SHARED_FIELDS).validate()
 
-        for locale in self.locales:
-            if locale == self.SOURCE_LOCALE:
-                continue
-
-            translatedArticles = self._localeArticles(locale)
-            errors.extend(self._translationErrors(sourceArticles, translatedArticles, locale))
-
-        if errors:
-            raise ValueError('Content validation failed:\n' + '\n'.join(' - ' + error for error in errors))
-
-        print(f'Validated {len(sourceArticles)} posts across {len(self.locales)} languages.')
+        print(f'Validated {count} posts across {len(catalogs)} languages.')
 
 
 if __name__ == '__main__':
